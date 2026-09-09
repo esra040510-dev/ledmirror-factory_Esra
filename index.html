@@ -21,7 +21,7 @@
             "brand": { "@type": "Brand", "name": "Esra" },
             "manufacturer": {
                 "@type": "Organization",
-                "name": "esra LED Sanitary Mirror Factory",
+                "name": "Esra LED Sanitary Mirror Factory",
                 "address": {
                     "@type": "PostalAddress",
                     "addressLocality": "Hangzhou",
@@ -33,405 +33,463 @@
                 "@type": "AggregateOffer",
                 "priceCurrency": "USD",
                 "lowPrice": "14.90",
-                "highPrice": "211.68",
+                "highPrice": "228.61",
                 "offerCount": "256"
             }
         }
     </script>
     <link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
     <link rel="manifest" href="/manifest.json" />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-        /* ========== Global Reset & Variables ========== */
+        /* ========== Global Variables (Premium Blue Theme) ========== */
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #3b82f6;
-            --bg-soft: #f8fafc;
-            --border-soft: #e2e8f0;
-            --border-input: #cbd5e1;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --text-placeholder: #94a3b8;
-            --price-color: #2563eb;
-            --white: #ffffff;
-            --whatsapp: #25D366;
-            --whatsapp-dark: #20bd5a;
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
-            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.1);
+            --primary: #165DFF;
+            --primary-dark: #0E42D2;
+            --primary-light: #4080FF;
+            --primary-bg: #E8F3FF;
+            --bg-body: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --bg-soft: #F9FAFC;
+            --border-soft: #E5E6EB;
+            --border-input: #C9CDD4;
+            --text-primary: #1D2129;
+            --text-regular: #4E5969;
+            --text-secondary: #86909C;
+            --text-placeholder: #A9AEB8;
+            --price-color: #165DFF;
+            --whatsapp: #07C160;
+            --whatsapp-dark: #06AD56;
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.08);
             --radius-card: 12px;
-            --radius-btn: 24px;
-            --radius-modal: 16px;
-            --transition: all 0.25s ease;
-            --font-body: 'Roboto', Arial, Helvetica, sans-serif;
-            --bg-body: var(--bg-soft);
-            --bg-card: var(--white);
-            --text-body: var(--text-dark);
-            --border-color: var(--border-soft);
-            --shadow-card: var(--shadow-sm);
+            --radius-btn: 8px;
+            --radius-pill: 20px;
+            --radius-modal: 12px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
+
         [data-theme="dark"] {
-            --bg-soft: #0f172a;
-            --bg-body: #020617;
-            --bg-card: #1e293b;
-            --border-soft: #334155;
-            --border-input: #475569;
-            --text-dark: #f1f5f9;
-            --text-muted: #94a3b8;
-            --text-placeholder: #64748b;
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
-            --border-color: #334155;
-            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
-            --white: #1e293b;
+            --primary: #4080FF;
+            --primary-dark: #699EFF;
+            --primary-light: #94BFFF;
+            --primary-bg: #1D2129;
+            --bg-body: #0F1115;
+            --bg-card: #1D2129;
+            --bg-soft: #171A21;
+            --border-soft: #2A2F38;
+            --border-input: #3A404D;
+            --text-primary: #F2F3F5;
+            --text-regular: #C9CDD4;
+            --text-secondary: #86909C;
+            --text-placeholder: #6B7280;
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: var(--font-body);
+            font-family: var(--font-family);
         }
+
         html {
             scroll-behavior: smooth;
         }
+
         body {
             background-color: var(--bg-body);
-            color: var(--text-body);
-            max-width: 1360px;
+            color: var(--text-primary);
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 20px 30px;
+            padding: 0 24px 40px;
             line-height: 1.6;
-            transition: background 0.3s, color 0.3s;
+            transition: background-color 0.3s, color 0.3s;
+            font-size: 14px;
         }
+
         body.no-scroll {
             overflow: hidden;
         }
-        a,
-        button,
-        input,
-        select,
-        textarea {
-            font-family: inherit;
-        }
+
         img {
             display: block;
             max-width: 100%;
         }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--primary-light);
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input, select, textarea {
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
         /* ========== Header ========== */
         header {
-            text-align: center;
-            padding: 16px 0 12px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 20px;
+            padding: 20px 0 16px;
+            border-bottom: 1px solid var(--border-soft);
+            margin-bottom: 24px;
             position: sticky;
             top: 0;
             z-index: 100;
-            background-color: rgba(248, 250, 252, 0.95);
-            backdrop-filter: blur(8px);
+            background-color: rgba(245, 247, 250, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             transition: all 0.3s ease;
         }
+
         [data-theme="dark"] header {
-            background-color: rgba(2, 6, 23, 0.95);
+            background-color: rgba(15, 17, 21, 0.85);
         }
+
         header.scrolled {
-            padding: 8px 0 6px;
-            box-shadow: var(--shadow-sm);
+            padding: 12px 0 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
         }
+
         .header-top {
             display: flex;
-            flex-wrap: wrap;
+            align-items: center;
             justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: -0.2px;
+            flex: 1;
+        }
+
+        header.scrolled h1 {
+            font-size: 18px;
+        }
+
+        .header-controls {
+            display: flex;
             align-items: center;
             gap: 8px;
         }
-        header h1 {
-            font-size: 26px;
-            color: var(--primary);
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            flex: 1;
-            min-width: 150px;
-            text-align: left;
-            transition: font-size 0.3s;
-        }
-        header.scrolled h1 {
-            font-size: 20px;
-        }
-        .header-controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
+
         .lang-switch {
             display: flex;
-            gap: 4px;
-            background: var(--white);
-            border-radius: 20px;
-            padding: 3px;
-            border: 1px solid var(--border-input);
+            gap: 2px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-pill);
+            padding: 2px;
         }
+
         .lang-switch button {
-            background: transparent;
-            border: none;
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: 16px;
             font-size: 12px;
             font-weight: 500;
-            cursor: pointer;
-            color: var(--text-muted);
-            transition: var(--transition);
+            color: var(--text-secondary);
+            background: transparent;
         }
+
         .lang-switch button.active {
             background: var(--primary);
             color: #fff;
+            box-shadow: 0 2px 6px rgba(22, 93, 255, 0.2);
         }
-        .lang-switch button:hover:not(.active) {
-            background: var(--bg-soft);
-        }
+
         .theme-toggle {
-            background: var(--white);
-            border: 1px solid var(--border-input);
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            width: 34px;
-            height: 34px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            color: var(--text-regular);
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            font-size: 16px;
-            transition: var(--transition);
-            color: var(--text-muted);
         }
+
         .theme-toggle:hover {
-            background: var(--bg-soft);
-            transform: rotate(20deg);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: rotate(15deg);
         }
+
         .breadcrumb {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            text-align: left;
-            padding: 0 4px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
         }
+
         .breadcrumb span {
             color: var(--primary);
             font-weight: 500;
         }
+
         .breadcrumb .sep {
-            margin: 0 4px;
             color: var(--border-input);
+            margin: 0 6px;
         }
+
         /* ========== Search & Filter ========== */
         .search-wrap {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
             align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
         }
+
         #searchInput {
+            width: 360px;
             padding: 10px 16px;
-            width: 320px;
-            border: 2px solid var(--border-input);
-            border-radius: 16px;
+            border: 1px solid var(--border-input);
+            border-radius: var(--radius-btn);
             font-size: 14px;
-            background: var(--white);
-            transition: var(--transition);
-            color: var(--text-body);
+            background: var(--bg-card);
+            color: var(--text-primary);
         }
+
         #searchInput::placeholder {
             color: var(--text-placeholder);
         }
+
         #searchInput:focus {
-            outline: none;
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
         }
+
         .result-count {
             font-size: 13px;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             font-weight: 500;
         }
+
         .filter-tabs {
             display: flex;
             justify-content: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
+
         .filter-tab {
             padding: 8px 20px;
-            border-radius: var(--radius-btn);
-            background: var(--white);
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            cursor: pointer;
+            border-radius: var(--radius-pill);
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            color: var(--text-regular);
             font-size: 14px;
-            transition: var(--transition);
-            user-select: none;
             font-weight: 500;
+            cursor: pointer;
+            user-select: none;
         }
+
         .filter-tab:hover {
-            background: var(--bg-soft);
-            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
         }
+
         .filter-tab.active {
             background: var(--primary);
-            color: var(--white);
             border-color: var(--primary);
-            box-shadow: var(--shadow-sm);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(22, 93, 255, 0.2);
         }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .oem-btn {
+            padding: 8px 18px;
+            border-radius: var(--radius-btn);
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            color: var(--text-regular);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .oem-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
         .advanced-filter {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            gap: 10px 16px;
-            background: var(--white);
-            padding: 10px 16px;
-            border-radius: 14px;
-            margin-bottom: 18px;
+            gap: 12px 20px;
+            background: var(--bg-card);
+            padding: 12px 20px;
+            border-radius: var(--radius-btn);
+            margin-bottom: 24px;
             border: 1px solid var(--border-soft);
         }
-        [data-theme="dark"] .advanced-filter {
-            background: var(--bg-card);
-        }
+
         .filter-group {
             display: flex;
             align-items: center;
-            gap: 4px;
-            flex-wrap: wrap;
+            gap: 6px;
         }
+
         .filter-group label {
-            font-size: 12px;
-            color: var(--text-muted);
+            font-size: 13px;
+            color: var(--text-secondary);
             font-weight: 500;
         }
+
         .filter-group input,
         .filter-group select {
-            padding: 4px 8px;
+            padding: 5px 10px;
             border: 1px solid var(--border-input);
             border-radius: 6px;
-            font-size: 12px;
+            font-size: 13px;
             background: var(--bg-body);
-            color: var(--text-body);
+            color: var(--text-primary);
             width: 70px;
-            transition: var(--transition);
         }
+
         .filter-group select {
             width: auto;
             min-width: 80px;
         }
+
         .filter-group input:focus,
         .filter-group select:focus {
-            outline: none;
-            border-color: var(--primary-light);
+            border-color: var(--primary);
         }
+
         .filter-actions {
             display: flex;
-            gap: 4px;
+            gap: 6px;
         }
+
         .filter-actions button {
-            padding: 4px 12px;
-            border-radius: 8px;
-            border: none;
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .filter-actions button:first-child {
             background: var(--primary);
             color: #fff;
-            font-size: 12px;
-            cursor: pointer;
-            transition: var(--transition);
         }
-        .filter-actions button:hover {
-            background: var(--primary-light);
+
+        .filter-actions button:first-child:hover {
+            background: var(--primary-dark);
         }
-        .filter-actions button.reset-filter {
+
+        .filter-actions .reset-filter {
             background: transparent;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             border: 1px solid var(--border-input);
         }
-        .filter-actions button.reset-filter:hover {
-            background: var(--bg-soft);
-        }
-        .oem-btn {
-            display: inline-block;
-            padding: 8px 18px;
-            border-radius: 28px;
-            background: var(--white);
-            border: 1px solid var(--border-input);
+
+        .filter-actions .reset-filter:hover {
+            border-color: var(--primary);
             color: var(--primary);
-            cursor: pointer;
-            font-size: 13px;
-            transition: var(--transition);
-            margin: 4px;
         }
-        .oem-btn:hover {
-            background: var(--bg-soft);
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-sm);
-        }
-        /* ========== Product Grid ========== */
+
+        /* ========== Product Grid (5 columns) ========== */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 16px;
-            justify-items: center;
-            min-height: 400px;
-            position: relative;
+            min-height: 500px;
         }
+
         .empty-state {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 60px 20px;
-            color: var(--text-muted);
-            font-size: 16px;
+            padding: 80px 20px;
+            color: var(--text-secondary);
+            font-size: 15px;
             display: none;
         }
+
         .empty-state.show {
             display: block;
         }
+
         .empty-state span {
             font-size: 48px;
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            opacity: 0.5;
         }
+
         /* ========== Product Card ========== */
         .product-card {
             background: var(--bg-card);
             border-radius: var(--radius-card);
             overflow: hidden;
             box-shadow: var(--shadow-card);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            width: 100%;
+            border: 1px solid var(--border-soft);
+            transition: var(--transition);
             display: flex;
             flex-direction: column;
             position: relative;
-            border: 1px solid var(--border-color);
         }
+
         .product-card:hover {
             transform: translateY(-4px);
             box-shadow: var(--shadow-hover);
+            border-color: transparent;
         }
+
         .product-card .img-box {
-            overflow: hidden;
             height: 140px;
             background: var(--bg-soft);
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
             position: relative;
+            overflow: hidden;
         }
+
         .product-card .product-img {
             width: 100%;
             height: 100%;
             object-fit: contain;
             transition: transform 0.4s ease;
         }
+
         .product-card:hover .product-img {
-            transform: scale(1.03);
+            transform: scale(1.05);
         }
+
         .product-card .img-placeholder {
             width: 100%;
             height: 100%;
@@ -440,145 +498,175 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: var(--bg-soft);
             color: var(--text-placeholder);
-            font-size: 14px;
-            font-weight: 400;
+            font-size: 13px;
         }
+
         .product-card .img-placeholder svg {
-            width: 48px;
-            height: 48px;
+            width: 40px;
+            height: 40px;
             stroke: currentColor;
+            opacity: 0.6;
         }
+
         .product-card .model-tag {
             position: absolute;
-            top: 8px;
-            left: 8px;
-            background: var(--primary);
-            color: #fff;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            color: var(--primary);
             padding: 2px 10px;
             border-radius: 12px;
-            font-size: 10px;
-            font-weight: 500;
+            font-size: 11px;
+            font-weight: 600;
             z-index: 2;
         }
+
+        [data-theme="dark"] .product-card .model-tag {
+            background: rgba(29, 33, 41, 0.9);
+        }
+
         .product-card .favorite-btn {
             position: absolute;
-            top: 8px;
-            right: 8px;
+            top: 10px;
+            right: 10px;
             width: 28px;
             height: 28px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.9);
-            border: none;
-            color: var(--primary);
-            cursor: pointer;
+            backdrop-filter: blur(4px);
+            color: var(--text-secondary);
             font-size: 14px;
             z-index: 2;
-            transition: var(--transition);
             display: flex;
             align-items: center;
             justify-content: center;
+            opacity: 0;
+            transform: translateY(-4px);
         }
+
+        [data-theme="dark"] .product-card .favorite-btn {
+            background: rgba(29, 33, 41, 0.9);
+        }
+
+        .product-card:hover .favorite-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .product-card .favorite-btn:hover {
-            background: #fff;
+            color: #F53F3F;
             transform: scale(1.1);
         }
+
         .product-card .favorite-btn.active {
-            color: #e63946;
+            color: #F53F3F;
+            opacity: 1;
         }
+
         .product-card .product-check {
             position: absolute;
-            top: 8px;
-            right: 40px;
+            top: 10px;
+            right: 44px;
             z-index: 2;
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             accent-color: var(--primary);
             cursor: pointer;
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(-4px);
         }
+
+        .product-card:hover .product-check {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .product-card .product-info {
-            padding: 10px 12px 12px;
+            padding: 12px 14px 14px;
             flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
+            gap: 4px;
         }
+
         .product-card .product-model {
             font-size: 14px;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 4px;
+            font-weight: 600;
+            color: var(--text-primary);
         }
+
         .product-card .product-price {
-            font-size: 15px;
-            color: var(--price-color);
+            font-size: 16px;
             font-weight: 700;
+            color: var(--price-color);
             margin-bottom: 8px;
         }
+
         .product-card .card-actions {
-            display: flex;
-            gap: 6px;
             width: 100%;
         }
+
         .product-card .order-btn {
-            flex: 1;
-            padding: 6px;
+            width: 100%;
+            padding: 7px;
             background: var(--primary);
             color: #fff;
-            border: none;
-            border-radius: 8px;
+            border-radius: var(--radius-btn);
             font-size: 12px;
             font-weight: 500;
-            cursor: pointer;
-            transition: var(--transition);
         }
+
         .product-card .order-btn:hover {
-            background: var(--primary-light);
+            background: var(--primary-dark);
             transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(22, 93, 255, 0.25);
         }
+
         /* ========== Pagination ========== */
         .pagination-wrap {
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 6px;
+            margin: 32px 0 16px;
             flex-wrap: wrap;
-            margin: 24px 0 12px;
-            padding: 8px 0;
         }
+
         .pagination-wrap button {
             padding: 6px 14px;
-            border: 1px solid var(--border-input);
+            border: 1px solid var(--border-soft);
             border-radius: 6px;
-            background: var(--white);
-            color: var(--text-body);
-            cursor: pointer;
+            background: var(--bg-card);
+            color: var(--text-regular);
             font-size: 13px;
-            transition: var(--transition);
-            min-width: 34px;
         }
+
         .pagination-wrap button:hover:not(:disabled) {
-            background: var(--bg-soft);
             border-color: var(--primary);
+            color: var(--primary);
         }
+
         .pagination-wrap button.active {
             background: var(--primary);
-            color: #fff;
             border-color: var(--primary);
+            color: #fff;
         }
+
         .pagination-wrap button:disabled {
             opacity: 0.4;
             cursor: not-allowed;
         }
+
         .pagination-wrap .page-info {
             font-size: 13px;
-            color: var(--text-muted);
-            padding: 0 8px;
+            color: var(--text-secondary);
+            padding: 0 10px;
         }
+
         /* ========== Batch Bar ========== */
         .batch-bar {
             position: fixed;
@@ -587,485 +675,505 @@
             right: 0;
             background: var(--bg-card);
             border-top: 2px solid var(--primary);
-            padding: 8px 16px;
+            padding: 10px 20px;
             display: none;
             align-items: center;
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
             z-index: 200;
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
         }
+
         .batch-bar.show {
             display: flex;
         }
+
         .batch-bar .batch-info {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
-            color: var(--text-body);
+            color: var(--text-regular);
         }
+
         .batch-bar .batch-info strong {
             color: var(--primary);
         }
+
         .batch-bar button {
-            padding: 6px 16px;
-            border-radius: 8px;
-            border: none;
+            padding: 7px 18px;
+            border-radius: var(--radius-btn);
             font-size: 13px;
             font-weight: 500;
-            cursor: pointer;
-            transition: var(--transition);
         }
+
         .batch-bar .batch-copy {
             background: var(--primary);
             color: #fff;
         }
+
         .batch-bar .batch-copy:hover {
-            background: var(--primary-light);
+            background: var(--primary-dark);
         }
+
         .batch-bar .batch-whatsapp {
             background: var(--whatsapp);
             color: #fff;
         }
+
         .batch-bar .batch-whatsapp:hover {
             background: var(--whatsapp-dark);
         }
+
         .batch-bar .batch-clear {
             background: transparent;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             border: 1px solid var(--border-input);
         }
+
         .batch-bar .batch-clear:hover {
-            background: var(--bg-soft);
+            border-color: #F53F3F;
+            color: #F53F3F;
         }
+
         /* ========== Modal ========== */
         .modal-mask {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.55);
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
             z-index: 999;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 20px;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
         }
+
         .modal-mask.show {
             display: flex;
             opacity: 1;
         }
+
         .modal-box {
             background: var(--bg-card);
             width: 100%;
-            max-width: 540px;
+            max-width: 560px;
             border-radius: var(--radius-modal);
-            padding: 24px 20px;
+            padding: 28px 24px;
             position: relative;
             transform: translateY(20px);
-            transition: transform 0.3s ease;
+            transition: transform 0.25s ease;
             max-height: 90vh;
             overflow-y: auto;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-soft);
         }
+
         .modal-mask.show .modal-box {
             transform: translateY(0);
         }
+
         .modal-box .close-modal {
             position: absolute;
-            top: 10px;
-            right: 14px;
-            font-size: 24px;
-            cursor: pointer;
-            color: #999;
-            transition: color 0.2s;
-            line-height: 1;
+            top: 16px;
+            right: 16px;
             width: 32px;
             height: 32px;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 22px;
+            line-height: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
-            background: transparent;
-            border: none;
         }
+
         .modal-box .close-modal:hover {
-            color: var(--primary-dark);
             background: var(--bg-soft);
+            color: var(--text-primary);
         }
+
         .modal-box .modal-title {
-            font-size: 20px;
-            color: var(--primary-dark);
-            margin-bottom: 8px;
+            font-size: 18px;
             font-weight: 600;
-            padding-right: 36px;
-        }
-        .modal-box .modal-image {
-            margin-bottom: 14px;
-            text-align: center;
-            cursor: pointer;
-        }
-        .modal-box .modal-image img {
-            max-width: 100%;
-            max-height: 300px;
-            object-fit: contain;
-            border-radius: 8px;
-            border: 1px solid var(--border-soft);
-            transition: transform 0.2s;
-        }
-        .modal-box .modal-image img:hover {
-            transform: scale(1.02);
-        }
-        .modal-box .modal-text {
-            line-height: 1.8;
-            font-size: 14px;
-            color: var(--text-body);
+            color: var(--text-primary);
             margin-bottom: 16px;
-            white-space: pre-line;
+            padding-right: 40px;
         }
+
         .modal-box .modal-meta {
             display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
             flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
         }
+
         .modal-box .meta-item {
-            background: var(--bg-soft);
+            background: var(--primary-bg);
+            color: var(--primary-dark);
             padding: 4px 12px;
             border-radius: 6px;
             font-size: 12px;
-            color: var(--primary-dark);
+            font-weight: 500;
         }
-        /* ========== OEM ========== */
+
+        .modal-box .modal-image {
+            margin-bottom: 16px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .modal-box .modal-image img {
+            max-width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .modal-box .modal-text {
+            line-height: 1.8;
+            font-size: 14px;
+            color: var(--text-regular);
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--whatsapp);
+            color: #fff;
+            border-radius: var(--radius-btn);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .whatsapp-btn:hover {
+            background: var(--whatsapp-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(7, 193, 96, 0.3);
+        }
+
+        /* ========== OEM Modal ========== */
         .oem-list {
             margin-bottom: 16px;
         }
+
         .oem-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 8px 0;
+            padding: 12px 0;
             border-bottom: 1px dashed var(--border-soft);
         }
+
         .oem-item:last-child {
             border-bottom: none;
         }
-        .oem-item .oem-icon {
-            color: var(--primary);
-            font-size: 16px;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-        .oem-item .oem-content h4 {
+
+        .oem-item h4 {
             font-size: 14px;
-            color: var(--primary-dark);
-            margin-bottom: 2px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
         }
-        .oem-item .oem-content p {
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.4;
+
+        .oem-item p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
+
         .oem-info {
             background: var(--bg-soft);
-            padding: 12px 14px;
+            padding: 14px 16px;
             border-radius: 8px;
             margin-bottom: 16px;
         }
+
         .oem-info p {
             font-size: 13px;
-            color: var(--primary-dark);
-            margin-bottom: 2px;
+            color: var(--text-regular);
+            margin-bottom: 4px;
         }
+
+        .oem-info p:last-child {
+            margin-bottom: 0;
+        }
+
         /* ========== Inquiry Form ========== */
         .inquiry-form label {
             display: block;
             font-size: 13px;
             font-weight: 500;
-            color: var(--text-muted);
-            margin-bottom: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
         }
+
         .inquiry-form input,
         .inquiry-form textarea,
         .inquiry-form select {
             width: 100%;
-            padding: 8px 12px;
+            padding: 9px 12px;
             border: 1px solid var(--border-input);
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 14px;
             background: var(--bg-body);
-            color: var(--text-body);
-            transition: var(--transition);
-            margin-bottom: 10px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
         }
+
         .inquiry-form input:focus,
         .inquiry-form textarea:focus,
         .inquiry-form select:focus {
-            outline: none;
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
         }
+
         .inquiry-form textarea {
-            min-height: 70px;
+            min-height: 80px;
             resize: vertical;
         }
+
         .inquiry-form .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 12px;
         }
+
         /* ========== Favorites ========== */
         .fav-list {
-            max-height: 240px;
+            max-height: 260px;
             overflow-y: auto;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
+
         .fav-list .fav-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 6px 0;
+            padding: 8px 0;
             border-bottom: 1px solid var(--border-soft);
-            font-size: 13px;
+            font-size: 14px;
+            color: var(--text-regular);
         }
+
         .fav-list .fav-item .fav-remove {
             background: transparent;
-            border: none;
-            color: #e63946;
-            cursor: pointer;
-            font-size: 14px;
-            padding: 0 6px;
+            color: #F53F3F;
+            font-size: 16px;
+            padding: 0 4px;
         }
+
         .fav-actions {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
         }
+
         .fav-actions button {
-            padding: 6px 14px;
+            padding: 8px 16px;
             border-radius: 8px;
-            border: none;
             font-size: 13px;
-            cursor: pointer;
-            transition: var(--transition);
+            font-weight: 500;
         }
+
         .fav-actions .fav-clear {
-            background: #e63946;
+            background: #F53F3F;
             color: #fff;
         }
+
         .fav-actions .fav-clear:hover {
-            background: #c62828;
+            background: #D92B2B;
         }
+
         .fav-actions .fav-close {
             background: var(--bg-soft);
-            color: var(--text-muted);
+            color: var(--text-secondary);
         }
+
         .fav-actions .fav-close:hover {
             background: var(--border-soft);
         }
+
         /* ========== Catalog Table ========== */
         .catalog-table-wrap {
-            max-height: 380px;
+            max-height: 400px;
             overflow-y: auto;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
             border: 1px solid var(--border-soft);
             border-radius: 8px;
         }
+
         .catalog-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 13px;
         }
+
         .catalog-table th {
             background: var(--bg-soft);
-            color: var(--primary-dark);
+            color: var(--text-primary);
             font-weight: 600;
-            padding: 8px 10px;
+            padding: 10px 12px;
             text-align: left;
             position: sticky;
             top: 0;
             z-index: 2;
         }
+
         .catalog-table td {
-            padding: 6px 10px;
+            padding: 8px 12px;
             border-bottom: 1px solid var(--border-soft);
-            color: var(--text-body);
+            color: var(--text-regular);
         }
+
         .catalog-table tr:last-child td {
             border-bottom: none;
         }
+
         .catalog-table .type-badge {
             display: inline-block;
-            padding: 1px 8px;
-            border-radius: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
             font-size: 11px;
             font-weight: 600;
-            background: var(--primary);
-            color: #fff;
+            background: var(--primary-bg);
+            color: var(--primary-dark);
         }
+
         .catalog-actions {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
         }
+
         .catalog-actions button {
-            padding: 6px 16px;
+            padding: 8px 18px;
             border-radius: 8px;
-            border: none;
             font-size: 13px;
-            cursor: pointer;
-            transition: var(--transition);
+            font-weight: 500;
         }
+
         .catalog-actions .catalog-copy {
             background: var(--primary);
             color: #fff;
         }
+
         .catalog-actions .catalog-copy:hover {
-            background: var(--primary-light);
+            background: var(--primary-dark);
         }
+
         .catalog-actions .catalog-close {
             background: var(--bg-soft);
-            color: var(--text-muted);
+            color: var(--text-secondary);
         }
+
         .catalog-actions .catalog-close:hover {
             background: var(--border-soft);
         }
-        /* ========== FAQ ========== */
-        .faq-section {
-            margin: 30px 0 20px;
-            border-top: 1px solid var(--border-color);
-            padding-top: 24px;
-        }
-        .faq-section h2 {
-            font-size: 22px;
-            color: var(--primary-dark);
-            margin-bottom: 14px;
-            text-align: center;
-        }
-        .faq-item {
-            border-bottom: 1px solid var(--border-soft);
-            padding: 10px 0;
-        }
-        .faq-item .faq-q {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--primary-dark);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .faq-item .faq-q .arrow {
-            transition: transform 0.3s;
-            font-size: 16px;
-        }
-        .faq-item .faq-q.open .arrow {
-            transform: rotate(180deg);
-        }
-        .faq-item .faq-a {
-            font-size: 13px;
-            color: var(--text-muted);
-            padding-top: 4px;
-            display: none;
-            line-height: 1.6;
-        }
-        .faq-item .faq-a.open {
-            display: block;
-        }
+
         /* ========== Footer ========== */
         footer {
-            margin-top: 40px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
+            margin-top: 60px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-soft);
+            color: var(--text-secondary);
             font-size: 13px;
         }
+
         .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            text-align: left;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
         }
+
         .footer-grid .footer-col h4 {
-            color: var(--primary-dark);
-            margin-bottom: 8px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
             font-size: 15px;
+            font-weight: 600;
         }
+
         .footer-grid .footer-col ul {
             list-style: none;
         }
+
         .footer-grid .footer-col li {
-            margin-bottom: 4px;
-            font-size: 12px;
+            margin-bottom: 6px;
         }
+
         .footer-grid .footer-col .social-icons {
             display: flex;
-            gap: 10px;
-            margin-top: 6px;
+            gap: 12px;
+            margin-top: 8px;
         }
+
         .footer-grid .footer-col .social-icons a {
-            color: var(--primary);
-            font-size: 16px;
-            text-decoration: none;
-            transition: var(--transition);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
         }
+
         .footer-grid .footer-col .social-icons a:hover {
-            color: var(--primary-light);
-            transform: translateY(-2px);
+            color: var(--primary);
         }
+
         .copy-text {
             color: var(--primary);
             text-decoration: underline;
             cursor: pointer;
             transition: color 0.2s;
         }
+
         .copy-text:hover {
             color: var(--primary-light);
         }
+
         .copyright {
             text-align: center;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            border-top: 1px solid var(--border-soft);
             font-size: 12px;
+            color: var(--text-secondary);
         }
+
         /* ========== Toast ========== */
         .copy-toast {
             position: fixed;
             left: 50%;
-            bottom: 120px;
+            bottom: 100px;
             transform: translateX(-50%);
             background: rgba(0, 0, 0, 0.75);
             color: #fff;
-            padding: 8px 20px;
+            padding: 10px 24px;
             border-radius: 8px;
             font-size: 13px;
             z-index: 9999;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
             pointer-events: none;
         }
+
         .copy-toast.show {
             opacity: 1;
         }
-        /* ========== Back to top ========== */
+
+        /* ========== Back to Top ========== */
         .back-top {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 48px;
-            height: 48px;
+            bottom: 32px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            background: #2563eb;
+            background: var(--primary);
             color: #fff;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
             border: none;
-            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 16px rgba(22, 93, 255, 0.3);
             cursor: pointer;
             z-index: 99;
             display: flex;
@@ -1074,265 +1182,83 @@
             opacity: 0;
             visibility: hidden;
             transform: translateY(20px);
-            transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s;
+            transition: var(--transition);
         }
+
         .back-top.show {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
         }
+
         .back-top:hover {
-            background: #3b82f6;
+            background: var(--primary-dark);
             transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(22, 93, 255, 0.4);
         }
-        [data-theme="dark"] .back-top {
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-        }
+
         /* ========== Responsive ========== */
         @media (max-width: 1200px) and (min-width: 900px) {
             .product-grid {
                 grid-template-columns: repeat(4, 1fr);
-                gap: 16px;
-            }
-            header h1 {
-                font-size: 22px;
-            }
-            #searchInput {
-                width: 260px;
-            }
-            .filter-tab {
-                padding: 6px 16px;
-                font-size: 13px;
             }
         }
+
         @media (max-width: 899px) and (min-width: 600px) {
             .product-grid {
                 grid-template-columns: repeat(3, 1fr);
-                gap: 14px;
+            }
+            #searchInput {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 599px) {
+            body {
+                padding: 0 16px 24px;
+            }
+            header {
+                padding: 14px 0 12px;
+                margin-bottom: 16px;
             }
             header h1 {
-                font-size: 20px;
+                font-size: 18px;
+            }
+            #searchInput {
+                width: 100%;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
             }
             .product-card .img-box {
                 height: 130px;
             }
-        }
-        @media (max-width: 599px) {
-            body {
-                padding: 0 10px 16px;
-            }
-            header {
-                padding: 10px 0 8px;
-                margin-bottom: 12px;
-            }
-            header.scrolled {
-                padding: 4px 0 4px;
-            }
-            header h1 {
-                font-size: 18px;
-                min-width: 100px;
-            }
-            header.scrolled h1 {
-                font-size: 15px;
-            }
-            .header-top {
-                flex-wrap: nowrap;
-                gap: 4px;
-            }
-            .header-controls {
-                gap: 4px;
-            }
-            .lang-switch button {
-                padding: 2px 8px;
-                font-size: 11px;
-            }
-            .theme-toggle {
-                width: 30px;
-                height: 30px;
-                font-size: 14px;
-            }
-            .breadcrumb {
-                font-size: 11px;
-                margin-bottom: 6px;
-            }
-            .search-wrap {
-                gap: 6px;
-                margin-bottom: 10px;
-            }
-            #searchInput {
-                width: 100%;
-                font-size: 13px;
-                padding: 8px 12px;
-            }
-            .filter-tab {
-                padding: 5px 12px;
-                font-size: 12px;
-            }
-            .filter-tabs {
-                gap: 4px;
-                margin-bottom: 10px;
-            }
-            .advanced-filter {
-                padding: 8px 10px;
-                gap: 6px;
-            }
-            .filter-group input,
-            .filter-group select {
-                width: 60px;
-                font-size: 11px;
-            }
-            .filter-group select {
-                min-width: 70px;
-            }
-            .product-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-            }
-            .product-card .img-box {
-                height: 140px;
-            }
-            .product-card .product-model {
-                font-size: 14px;
-            }
-            .product-card .product-price {
-                font-size: 15px;
-            }
-            .product-card .order-btn {
-                font-size: 12px;
-                padding: 6px;
-            }
-            .pagination-wrap button {
-                padding: 4px 10px;
-                font-size: 12px;
-                min-width: 30px;
-            }
-            .modal-box {
-                padding: 16px;
-                max-width: 100%;
-                margin: 8px;
-            }
-            .modal-box .modal-title {
-                font-size: 18px;
-            }
-            .modal-box .modal-image img {
-                max-height: 200px;
-            }
-            .batch-bar {
-                padding: 6px 10px;
-                gap: 6px;
-                font-size: 12px;
-            }
-            .batch-bar button {
-                padding: 4px 12px;
-                font-size: 12px;
-            }
-            .back-top {
-                bottom: 20px;
-                right: 16px;
-                width: 42px;
-                height: 42px;
-                font-size: 18px;
+            .inquiry-form .form-row {
+                grid-template-columns: 1fr;
             }
             .footer-grid {
-                grid-template-columns: 1fr;
+                gap: 20px;
                 text-align: center;
             }
             .footer-grid .footer-col .social-icons {
                 justify-content: center;
             }
-            .inquiry-form .form-row {
-                grid-template-columns: 1fr;
-            }
-            .oem-item .oem-content h4 {
-                font-size: 13px;
-            }
-            .oem-item .oem-content p {
-                font-size: 11px;
-            }
-            .catalog-table {
-                font-size: 12px;
-            }
-            .catalog-table th,
-            .catalog-table td {
-                padding: 4px 6px;
-            }
-            .catalog-table .type-badge {
-                font-size: 10px;
-                padding: 0 6px;
+            .back-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
             }
         }
+
         @media (max-width: 400px) {
             .product-grid {
                 grid-template-columns: 1fr;
             }
-            .product-card {
-                max-width: 100%;
-            }
             .product-card .img-box {
                 height: 180px;
             }
-            header h1 {
-                font-size: 16px;
-            }
-            header.scrolled h1 {
-                font-size: 14px;
-            }
-        }
-        /* ========== Helpers ========== */
-        a:focus-visible,
-        button:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible {
-            outline: 3px solid var(--primary-light);
-            outline-offset: 2px;
-        }
-        [data-theme="dark"] .filter-tab {
-            background: var(--bg-card);
-            border-color: var(--primary-light);
-            color: var(--primary-light);
-        }
-        [data-theme="dark"] .filter-tab.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-        [data-theme="dark"] .filter-tab:hover {
-            background: #1e293b;
-        }
-        [data-theme="dark"] .batch-bar {
-            border-top-color: var(--primary-light);
-        }
-        [data-theme="dark"] .modal-box .close-modal:hover {
-            background: #1e293b;
-        }
-        [data-theme="dark"] .product-card .favorite-btn {
-            background: rgba(30, 41, 59, 0.9);
-        }
-        [data-theme="dark"] .product-card .favorite-btn:hover {
-            background: #1e293b;
-        }
-        [data-theme="dark"] .product-card .product-check {
-            background: rgba(30, 41, 59, 0.85);
-        }
-        [data-theme="dark"] .copy-toast {
-            background: rgba(0, 0, 0, 0.85);
-        }
-        [data-theme="dark"] .pagination-wrap button {
-            background: var(--bg-card);
-            color: var(--text-body);
-            border-color: var(--border-input);
-        }
-        [data-theme="dark"] .pagination-wrap button.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-        [data-theme="dark"] .pagination-wrap button:hover:not(:disabled) {
-            background: #1e293b;
-        }
-        [data-theme="dark"] .catalog-table th {
-            background: #1e293b;
         }
     </style>
 </head>
@@ -1361,7 +1287,7 @@
             <span class="filter-tab" data-filter="B">Smart Mirror Cabinet</span>
             <span class="filter-tab" data-filter="C">PVC Bathroom Cabinet</span>
         </div>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px;">
+        <div class="action-buttons">
             <span class="oem-btn" onclick="openOEMModal()">OEM & ODM</span>
             <span class="oem-btn" onclick="openCatalogModal()">Catalog</span>
         </div>
@@ -1371,7 +1297,7 @@
         <div class="filter-group">
             <label data-lang-key="filterPrice">Price:</label>
             <input type="number" id="priceMin" placeholder="Min" min="0" step="0.01" />
-            <span style="color:var(--text-muted);">—</span>
+            <span style="color:var(--text-secondary);">—</span>
             <input type="number" id="priceMax" placeholder="Max" min="0" step="0.01" />
         </div>
         <div class="filter-group">
@@ -1421,58 +1347,48 @@
         <button class="batch-clear" onclick="batchClear()" data-lang-key="clear">Clear</button>
     </div>
 
-    <!-- Modal: Product Details -->
+    <!-- Product Detail Modal -->
     <div class="modal-mask" id="productModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeProductModal()">×</button>
             <h2 class="modal-title" id="modalTitle">
                 Product Details
-                <button class="copy-model-btn" onclick="copyModel()" data-lang-key="copyModel">Copy Model</button>
+                <button class="copy-model-btn" onclick="copyModel()" data-lang-key="copyModel" style="margin-left:12px;padding:4px 12px;border-radius:6px;background:var(--primary-bg);color:var(--primary-dark);border:none;font-size:12px;font-weight:500;cursor:pointer;">Copy Model</button>
             </h2>
             <div class="modal-meta" id="modalMeta"></div>
             <div class="modal-image" id="modalImage" onclick="openImageFullscreen()">
                 <img id="modalImg" src="" alt="Product Image" />
             </div>
             <div class="modal-text" id="modalContent"></div>
-            <button class="whatsapp-btn" onclick="contactWhatsApp()" data-lang-key="inquire" style="background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">Inquire via WhatsApp</button>
+            <button class="whatsapp-btn" onclick="contactWhatsApp()" data-lang-key="inquire">Inquire via WhatsApp</button>
         </div>
     </div>
 
-    <!-- Modal: OEM -->
+    <!-- OEM Modal -->
     <div class="modal-mask" id="oemModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeOEMModal()">×</button>
             <h2 class="modal-title" data-lang-key="oemTitle">OEM & ODM Custom Service</h2>
             <div class="oem-list">
                 <div class="oem-item">
-                    <div class="oem-content">
-                        <h4 data-lang-key="oemSize">Custom Size & Shape</h4>
-                        <p data-lang-key="oemSizeDesc">Round, square, rectangle, irregular shapes, any size 30–200cm</p>
-                    </div>
+                    <h4 data-lang-key="oemSize">Custom Size & Shape</h4>
+                    <p data-lang-key="oemSizeDesc">Round, square, rectangle, irregular shapes, any size 30–200cm</p>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-content">
-                        <h4 data-lang-key="oemLogo">Custom Logo Printing</h4>
-                        <p data-lang-key="oemLogoDesc">Silk screen, laser engraving, sticker logo</p>
-                    </div>
+                    <h4 data-lang-key="oemLogo">Custom Logo Printing</h4>
+                    <p data-lang-key="oemLogoDesc">Silk screen, laser engraving, sticker logo</p>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-content">
-                        <h4 data-lang-key="oemLight">Custom Light Options</h4>
-                        <p data-lang-key="oemLightDesc">Warm/cool white, dimmable, 3000K–6500K</p>
-                    </div>
+                    <h4 data-lang-key="oemLight">Custom Light Options</h4>
+                    <p data-lang-key="oemLightDesc">Warm/cool white, dimmable, 3000K–6500K</p>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-content">
-                        <h4 data-lang-key="oemFunc">Custom Functions</h4>
-                        <p data-lang-key="oemFuncDesc">Anti-fog, Bluetooth, touch switch, time display, magnifier</p>
-                    </div>
+                    <h4 data-lang-key="oemFunc">Custom Functions</h4>
+                    <p data-lang-key="oemFuncDesc">Anti-fog, Bluetooth, touch switch, time display, magnifier</p>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-content">
-                        <h4 data-lang-key="oemPack">Custom Packaging</h4>
-                        <p data-lang-key="oemPackDesc">Brown/color/gift box, foam protection, export carton</p>
-                    </div>
+                    <h4 data-lang-key="oemPack">Custom Packaging</h4>
+                    <p data-lang-key="oemPackDesc">Brown/color/gift box, foam protection, export carton</p>
                 </div>
             </div>
             <div class="oem-info">
@@ -1481,11 +1397,11 @@
                 <p data-lang-key="oemInfo3">Bulk Production: 25–30 Days</p>
                 <p data-lang-key="oemInfo4">Shipping: Sea / air / express, DDP available</p>
             </div>
-            <button class="whatsapp-btn" onclick="contactWhatsAppOEM()" data-lang-key="getQuote" style="background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">Get Custom Quote</button>
+            <button class="whatsapp-btn" onclick="contactWhatsAppOEM()" data-lang-key="getQuote">Get Custom Quote</button>
         </div>
     </div>
 
-    <!-- Modal: Inquiry -->
+    <!-- Inquiry Modal -->
     <div class="modal-mask" id="inquiryModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeInquiryModal()">×</button>
@@ -1515,12 +1431,12 @@
                 <input type="text" id="inqSize" placeholder="e.g. 80×100cm, round, with logo" />
                 <label data-lang-key="message">Additional Message</label>
                 <textarea id="inqMessage" placeholder="Tell us more about your project..."></textarea>
-                <button type="submit" style="background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;" data-lang-key="send">Send Inquiry via WhatsApp</button>
+                <button type="submit" class="whatsapp-btn" data-lang-key="send">Send Inquiry via WhatsApp</button>
             </form>
         </div>
     </div>
 
-    <!-- Modal: Favorites -->
+    <!-- Favorites Modal -->
     <div class="modal-mask" id="favModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeFavModal()">×</button>
@@ -1533,7 +1449,7 @@
         </div>
     </div>
 
-    <!-- Modal: Catalog -->
+    <!-- Catalog Modal -->
     <div class="modal-mask" id="catalogModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeCatalogModal()">×</button>
@@ -1577,12 +1493,12 @@
             <div class="footer-col">
                 <h4 data-lang-key="follow">Follow Us</h4>
                 <div class="social-icons">
-                    <a href="#" target="_blank" title="Facebook">FB</a>
-                    <a href="#" target="_blank" title="Instagram">IG</a>
-                    <a href="#" target="_blank" title="LinkedIn">IN</a>
-                    <a href="#" target="_blank" title="YouTube">YT</a>
+                    <a href="#" target="_blank" title="Facebook">Facebook</a>
+                    <a href="#" target="_blank" title="Instagram">Instagram</a>
+                    <a href="#" target="_blank" title="LinkedIn">LinkedIn</a>
+                    <a href="#" target="_blank" title="YouTube">YouTube</a>
                 </div>
-                <div style="margin-top:8px;font-size:12px;">
+                <div style="margin-top:10px;">
                     <span class="copy-text" onclick="copySitemap()">Copy Sitemap</span>
                 </div>
             </div>
@@ -1594,7 +1510,7 @@
     <div class="copy-toast" id="copyToast">Copied!</div>
 
     <script>
-        // ========== Global Config & State ==========
+        // ========== Global Config ==========
         const CONFIG = { WHATSAPP: '8617799215074', PER_PAGE: 25 };
         let currentFilter = 'all';
         let currentPage = 1;
@@ -1608,7 +1524,7 @@
         // ========== C Series Size Map ==========
         const cSizeMap = {};
         for (let i = 1; i <= 198; i++) cSizeMap[i] = { w: 800, h: 500 };
-        const known = {
+        const knownSizes = {
             1: { w: 1000, h: 470 }, 2: { w: 1000, h: 470 },
             5: { w: 1000, h: 470 }, 6: { w: 1000, h: 470 },
             9: { w: 1000, h: 500 }, 10: { w: 1000, h: 500 },
@@ -1626,12 +1542,12 @@
             164: { w: 1000, h: 500 }, 172: { w: 1000, h: 500 },
             180: { w: 800, h: 470 }, 188: { w: 800, h: 470 },
         };
-        Object.assign(cSizeMap, known);
+        Object.assign(cSizeMap, knownSizes);
 
         // ========== Product Data ==========
         const PRODUCTS = [];
 
-        // A Series (29 items)
+        // A Series
         const aData = [
             { id: 'A001', name: 'Model A001 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 50×50cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$14.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A001.jpg' },
             { id: 'A002', name: 'Model A002 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 55×55cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$19.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A002.jpg' },
@@ -1663,9 +1579,9 @@
             { id: 'A028', name: 'Model A028 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 70×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$32.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A028.jpg' },
             { id: 'A029', name: 'Model A029 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 80×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$42.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A029.jpg' }
         ];
-        aData.forEach(p => { PRODUCTS.push({ id: p.id, type: 'A', name: p.name, desc: p.desc, price: p.price, img: p.img }); });
+        aData.forEach(p => PRODUCTS.push({ id: p.id, type: 'A', name: p.name, desc: p.desc, price: p.price, img: p.img }));
 
-        // B Series (29 items)
+        // B Series
         const bData = [
             { id: 'B001', name: 'Model B001 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 70×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$107.65', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B001.jpg' },
             { id: 'B002', name: 'Model B002 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 50×60cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$95.56', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B002.jpg' },
@@ -1697,7 +1613,7 @@
             { id: 'B028', name: 'Model B028 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 100×140cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$224.99', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B028.jpg' },
             { id: 'B029', name: 'Model B029 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 120×150cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$228.61', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B029.jpg' }
         ];
-        bData.forEach(p => { PRODUCTS.push({ id: p.id, type: 'B', name: p.name, desc: p.desc, price: p.price, img: p.img }); });
+        bData.forEach(p => PRODUCTS.push({ id: p.id, type: 'B', name: p.name, desc: p.desc, price: p.price, img: p.img }));
 
         // C Series
         const cIdMap = {};
@@ -1708,49 +1624,45 @@
 
         for (let i = 1; i <= 195; i++) {
             if (i === 8) continue;
-            const sizeMm = cSizeMap[i] || { w: 800, h: 500 };
-            const wCm = sizeMm.w / 10;
-            const hCm = sizeMm.h / 10;
-            const areaCm2 = wCm * hCm;
-            const baseArea = 50 * 70;
-            const basePrice = 82.00;
-            let price = (basePrice * areaCm2) / baseArea;
-            if (price > 150) price = price * 0.9;
-            if (price < 50) price = price * 1.3;
-            const formattedPrice = '$' + price.toFixed(2);
-            const displayId = cIdMap[i];
-            let imgPath = '';
-            if (i >= 1 && i <= 100) imgPath = '/PHOTO/C/PVC1(C001_C100)/' + displayId + '.jpg';
-            else if (i >= 101 && i <= 195) imgPath = '/PHOTO/C/PVC2(C101_C195)/' + displayId + '.jpg';
+            const size = cSizeMap[i] || { w: 800, h: 500 };
+            const w = size.w / 10, h = size.h / 10;
+            const area = w * h;
+            let price = (82 * area) / 3500;
+            if (price > 150) price *= 0.9;
+            if (price < 50) price *= 1.3;
+            let img = '';
+            if (i <= 100) img = '/PHOTO/C/PVC1(C001_C100)/' + cIdMap[i] + '.jpg';
+            else img = '/PHOTO/C/PVC2(C101_C195)/' + cIdMap[i] + '.jpg';
             PRODUCTS.push({
-                id: displayId, type: 'C', name: i + ' PVC Bathroom Cabinet',
-                desc: 'Size: ' + wCm.toFixed(0) + '×' + hCm.toFixed(0) + 'cm\nMaterial: PVC\nMOQ: 200pcs',
-                price: formattedPrice, img: imgPath, _num: i, _sizeCm: { w: wCm, h: hCm }
+                id: cIdMap[i], type: 'C',
+                name: i + ' PVC Bathroom Cabinet',
+                desc: 'Size: ' + w.toFixed(0) + '×' + h.toFixed(0) + 'cm\nMaterial: PVC\nMOQ: 200pcs',
+                price: '$' + price.toFixed(2), img: img,
+                _num: i, _size: { w, h }
             });
         }
 
-        const c005Size = cSizeMap[5] || { w: 1000, h: 470 };
-        const wCmC008 = c005Size.w / 10;
-        const hCmC008 = c005Size.h / 10;
-        const areaCm2C008 = wCmC008 * hCmC008;
-        let priceC008 = (82.00 * areaCm2C008) / 3500;
-        if (priceC008 > 150) priceC008 = priceC008 * 0.9;
-        if (priceC008 < 50) priceC008 = priceC008 * 1.3;
+        // C008
+        const c005 = cSizeMap[5] || { w: 1000, h: 470 };
+        const w8 = c005.w / 10, h8 = c005.h / 10;
+        let p8 = (82 * w8 * h8) / 3500;
+        if (p8 > 150) p8 *= 0.9;
+        if (p8 < 50) p8 *= 1.3;
         PRODUCTS.push({
             id: 'C008', type: 'C', name: '8 PVC Bathroom Cabinet',
-            desc: 'Size: ' + wCmC008.toFixed(0) + '×' + hCmC008.toFixed(0) + 'cm\nMaterial: PVC\nMOQ: 200pcs',
-            price: '$' + priceC008.toFixed(2), img: '/PHOTO/C/PVC1(C001_C100)/C008.jpg',
-            _num: 8, _sizeCm: { w: wCmC008, h: hCmC008 }
+            desc: 'Size: ' + w8.toFixed(0) + '×' + h8.toFixed(0) + 'cm\nMaterial: PVC\nMOQ: 200pcs',
+            price: '$' + p8.toFixed(2), img: '/PHOTO/C/PVC1(C001_C100)/C008.jpg',
+            _num: 8, _size: { w: w8, h: h8 }
         });
 
-        for (let i = 0; i < PRODUCTS.length; i++) {
-            const p = PRODUCTS[i];
+        // Fix 196-198 image paths
+        PRODUCTS.forEach(p => {
             if (p._num === 196 || p._num === 197 || p._num === 198) {
                 p.img = '/PHOTO/C/PVC1(C001_C100)/' + p.id + '.jpg';
             }
-        }
+        });
 
-        // ========== Language Map ==========
+        // ========== Language Pack ==========
         const LANG = {
             en: {
                 all: 'All Products', led: 'LED Mirror', smart: 'Smart Mirror Cabinet', pvc: 'PVC Bathroom Cabinet',
@@ -1771,103 +1683,91 @@
                 batchCopy: 'Copy Models', batchInquiry: 'Batch Inquiry', clear: 'Clear',
                 filterPrice: 'Price:', filterMoq: 'MOQ:', sort: 'Sort:', apply: 'Apply', reset: 'Reset',
                 page: 'Page', of: 'of', noResult: 'No products found. Try a different keyword.',
-                copySuccess: 'Copied successfully!', whatsappMsg: 'Hi, I want to inquire',
+                copySuccess: 'Copied successfully!', whatsappMsg: 'Hi, I want to inquire about',
                 whatsappBatch: 'Hi, I am interested in the following products:', catalogTitle: 'Product Catalog',
-                faq1q: 'What is the MOQ for standard products?',
-                faq1a: 'Standard MOQ: 50pcs for PVC cabinets, 100pcs for smart mirror cabinets, 500pcs for LED mirrors. OEM/ODM MOQ starts from 100pcs.',
-                faq2q: 'How long is the sample lead time?',
-                faq2a: 'Sample lead time: 7-10 working days. Bulk production: 25-30 days after sample approval.',
-                faq3q: 'Do you support OEM/ODM customization?',
-                faq3a: 'Yes, we support custom size, shape, logo, light color, packaging, anti-fog, Bluetooth, touch switch, etc.',
-                faq4q: 'What shipping methods do you offer?',
-                faq4a: 'Shipping by sea, air, or express (DHL/FedEx). DDP door-to-door available for many countries.',
-                faq5q: 'What is the warranty period?',
-                faq5a: '2-year warranty against manufacturing defects. After-sales technical support and spare parts provided.',
-                faq6q: 'Can I get a bulk discount for large projects?',
-                faq6a: 'Yes, for projects ≥1000pcs, special discounts apply. Contact us with your project details.',
                 contact: 'Contact Us', factory: 'Factory Info', productsLabel: 'Our Products', follow: 'Follow Us',
                 copyright: '© 2026 Esra LED Sanitary Mirror Factory. All Rights Reserved.',
                 breadAll: 'All Products', breadA: 'LED Mirror', breadB: 'Smart Mirror Cabinet', breadC: 'PVC Bathroom Cabinet'
             },
             fr: {
                 all: 'Tous les produits', led: 'Miroir LED', smart: 'Armoire miroir intelligent', pvc: 'Armoire PVC',
-                search: 'Rechercher modèle / taille / matériau...', viewDetails: 'Voir les détails', copyModel: 'Copier le modèle',
-                inquire: 'Demander via WhatsApp', oemTitle: 'Service OEM & ODM sur mesure',
+                search: 'Rechercher modèle / taille / matériau...', viewDetails: 'Voir les détails',
+                copyModel: 'Copier le modèle', inquire: 'Demander via WhatsApp',
+                oemTitle: 'Service OEM & ODM sur mesure',
                 oemSize: 'Taille et forme personnalisées', oemSizeDesc: 'Rond, carré, rectangulaire, formes irrégulières, taille 30–200cm',
                 oemLogo: 'Impression de logo personnalisé', oemLogoDesc: 'Sérigraphie, gravure laser, autocollant logo',
                 oemLight: "Options d'éclairage personnalisées", oemLightDesc: 'Blanc chaud/froid, gradable, 3000K–6500K',
                 oemFunc: 'Fonctions personnalisées', oemFuncDesc: 'Antibuée, Bluetooth, interrupteur tactile, affichage heure, miroir grossissant',
                 oemPack: 'Emballage personnalisé', oemPackDesc: 'Carton brun/couleur/boîte cadeau, protection mousse, carton export',
-                oemInfo1: 'Quantité minimum pour personnalisation : 100pcs', oemInfo2: "Délai d'échantillon : 7–10 jours",
+                oemInfo1: 'Quantité minimum : 100pcs', oemInfo2: "Délai d'échantillon : 7–10 jours",
                 oemInfo3: 'Production en série : 25–30 jours', oemInfo4: 'Expédition : mer / air / express, DDP disponible',
-                getQuote: 'Obtenir un devis personnalisé', inquiry: 'Demande en ligne', name: 'Nom complet *',
+                getQuote: 'Obtenir un devis', inquiry: 'Demande en ligne', name: 'Nom complet *',
                 company: 'Société', email: 'Email *', qty: 'Quantité (pcs)',
-                sizeReq: 'Taille / Exigences personnalisées', message: 'Message supplémentaire',
-                send: "Envoyer la demande via WhatsApp", favorites: 'Mes favoris',
-                clearAll: 'Tout effacer', close: 'Fermer', catalog: 'Catalogue des produits', copyAll: 'Tout copier',
-                noFav: 'Aucun favori pour le moment.', selected: 'Sélectionné(s)', products: 'produits',
+                sizeReq: 'Taille / Exigences', message: 'Message supplémentaire',
+                send: "Envoyer la demande", favorites: 'Mes favoris',
+                clearAll: 'Tout effacer', close: 'Fermer', catalog: 'Catalogue', copyAll: 'Tout copier',
+                noFav: 'Aucun favori.', selected: 'Sélectionné(s)', products: 'produits',
                 batchCopy: 'Copier les modèles', batchInquiry: 'Demande groupée', clear: 'Effacer',
-                filterPrice: 'Prix :', filterMoq: 'Quantité minimum :', sort: 'Trier :', apply: 'Appliquer', reset: 'Réinitialiser',
-                page: 'Page', of: 'sur', noResult: 'Aucun produit trouvé. Essayez un autre mot-clé.',
-                copySuccess: 'Copié avec succès !', whatsappMsg: 'Bonjour, je souhaite me renseigner sur',
-                whatsappBatch: 'Bonjour, je suis intéressé par les produits suivants :', catalogTitle: 'Catalogue des produits',
-                contact: 'Contactez-nous', factory: 'Informations usine', productsLabel: 'Nos produits', follow: 'Suivez-nous',
+                filterPrice: 'Prix :', filterMoq: 'Quantité min :', sort: 'Trier :', apply: 'Appliquer', reset: 'Réinitialiser',
+                page: 'Page', of: 'sur', noResult: 'Aucun produit trouvé.',
+                copySuccess: 'Copié !', whatsappMsg: 'Bonjour, je souhaite me renseigner sur',
+                whatsappBatch: 'Bonjour, je suis intéressé par :', catalogTitle: 'Catalogue des produits',
+                contact: 'Contact', factory: 'Usine', productsLabel: 'Nos produits', follow: 'Suivez-nous',
                 copyright: '© 2026 Esra LED Sanitary Mirror Factory. Tous droits réservés.',
                 breadAll: 'Tous les produits', breadA: 'Miroir LED', breadB: 'Armoire miroir intelligent', breadC: 'Armoire PVC'
             }
         };
 
-        // ========== Utility Functions ==========
+        // ========== Utilities ==========
         function debounce(fn, delay) {
             let t;
-            return function(...a) {
-                clearTimeout(t);
-                t = setTimeout(() => fn.apply(this, a), delay);
-            };
+            return (...args) => { clearTimeout(t); t = setTimeout(() => fn.apply(this, args), delay); };
         }
+
         function throttle(fn, limit) {
-            let inThrottle = false;
-            return function(...a) {
-                if (!inThrottle) { fn.apply(this, a); inThrottle = true; setTimeout(() => inThrottle = false, limit); }
+            let wait = false;
+            return (...args) => {
+                if (!wait) { fn.apply(this, args); wait = true; setTimeout(() => wait = false, limit); }
             };
         }
+
         function showToast(msg) {
-            const t = document.getElementById('copyToast');
-            if (!t) return;
-            t.textContent = msg || 'Copied!';
-            t.classList.add('show');
-            clearTimeout(t._timer);
-            t._timer = setTimeout(() => t.classList.remove('show'), 2000);
+            const el = document.getElementById('copyToast');
+            if (!el) return;
+            el.textContent = msg || 'Copied!';
+            el.classList.add('show');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove('show'), 2000);
         }
-        function copyToClipboard(text, successMsg) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
+
+        function copyToClipboard(text, msg) {
+            if (navigator.clipboard) {
                 navigator.clipboard.writeText(text)
-                    .then(() => showToast(successMsg || 'Copied!'))
-                    .catch(() => fallbackCopy(text, successMsg));
-            } else {
-                fallbackCopy(text, successMsg);
-            }
+                    .then(() => showToast(msg || 'Copied!'))
+                    .catch(() => fallbackCopy(text, msg));
+            } else fallbackCopy(text, msg);
         }
-        function fallbackCopy(text, successMsg) {
+
+        function fallbackCopy(text, msg) {
             const ta = document.createElement('textarea');
             ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
+            ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
             document.body.appendChild(ta);
             ta.select();
-            try { document.execCommand('copy'); showToast(successMsg || 'Copied!'); }
+            try { document.execCommand('copy'); showToast(msg || 'Copied!'); }
             catch (e) { showToast('Copy failed'); }
             document.body.removeChild(ta);
         }
-        function getLangText(key) {
-            const lang = currentLang || 'en';
-            return LANG[lang] && LANG[lang][key] ? LANG[lang][key] : LANG['en'][key] || key;
+
+        function t(key) {
+            return LANG[currentLang]?.[key] || LANG.en[key] || key;
         }
+
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ========== DOM References ==========
+        // ========== DOM Elements ==========
         const container = document.getElementById('productContainer');
         const emptyState = document.getElementById('emptyState');
         const resultCount = document.getElementById('resultCount');
@@ -1881,9 +1781,9 @@
         const batchBar = document.getElementById('batchBar');
         const batchCount = document.getElementById('batchCount');
 
-        // ========== Core Render Logic ==========
-        function getFilteredProducts() {
-            let list = PRODUCTS;
+        // ========== Render Products ==========
+        function getFiltered() {
+            let list = [...PRODUCTS];
             if (currentFilter !== 'all') list = list.filter(p => p.type === currentFilter);
             if (searchKeyword.trim()) {
                 const kw = searchKeyword.trim().toLowerCase();
@@ -1894,8 +1794,10 @@
                 );
             }
             const min = parseFloat(priceMin), max = parseFloat(priceMax);
-            if (!isNaN(min) && min >= 0) list = list.filter(p => parseFloat(p.price.replace('$', '')) >= min);
-            if (!isNaN(max) && max >= 0) list = list.filter(p => parseFloat(p.price.replace('$', '')) <= max);
+            if (!isNaN(min) && min >= 0)
+                list = list.filter(p => parseFloat(p.price.replace('$', '')) >= min);
+            if (!isNaN(max) && max >= 0)
+                list = list.filter(p => parseFloat(p.price.replace('$', '')) <= max);
             if (filterMoq) {
                 const mv = parseInt(filterMoq);
                 list = list.filter(p => {
@@ -1903,33 +1805,35 @@
                     return m && parseInt(m[1]) >= mv;
                 });
             }
-            if (sortBy === 'price-asc') list.sort((a, b) => parseFloat(a.price.replace('$', '')) - parseFloat(b.price.replace('$', '')));
-            else if (sortBy === 'price-desc') list.sort((a, b) => parseFloat(b.price.replace('$', '')) - parseFloat(a.price.replace('$', '')));
-            else if (sortBy === 'model') list.sort((a, b) => a.id.localeCompare(b.id));
+            if (sortBy === 'price-asc')
+                list.sort((a, b) => parseFloat(a.price.replace('$', '')) - parseFloat(b.price.replace('$', '')));
+            else if (sortBy === 'price-desc')
+                list.sort((a, b) => parseFloat(b.price.replace('$', '')) - parseFloat(a.price.replace('$', '')));
+            else if (sortBy === 'model')
+                list.sort((a, b) => a.id.localeCompare(b.id));
             return list;
         }
 
         function renderProducts() {
-            const list = getFilteredProducts();
+            const list = getFiltered();
             const total = list.length;
             const totalPages = Math.ceil(total / CONFIG.PER_PAGE) || 1;
             if (currentPage > totalPages) currentPage = totalPages;
             if (currentPage < 1) currentPage = 1;
 
-            const sorted = list.slice().sort((a, b) => {
-                const o = { 'A': 0, 'B': 1, 'C': 2 };
-                return (o[a.type] || 3) - (o[b.type] || 3);
-            });
+            // Sort by type
+            const typeOrder = { A: 0, B: 1, C: 2 };
+            list.sort((a, b) => (typeOrder[a.type] ?? 3) - (typeOrder[b.type] ?? 3));
 
             const start = (currentPage - 1) * CONFIG.PER_PAGE;
-            const pageItems = sorted.slice(start, start + CONFIG.PER_PAGE);
+            const pageItems = list.slice(start, start + CONFIG.PER_PAGE);
 
             container.querySelectorAll('.product-card').forEach(el => el.remove());
             emptyState.classList.remove('show');
 
             if (pageItems.length === 0) {
                 emptyState.classList.add('show');
-                resultCount.textContent = '0 ' + getLangText('products');
+                resultCount.textContent = '0 ' + t('products');
                 updatePagination(total, totalPages);
                 updateBatchBar();
                 updateBreadcrumb();
@@ -1938,38 +1842,36 @@
 
             let html = '';
             pageItems.forEach(item => {
-                const isFav = favorites.includes(item.id);
+                const fav = favorites.includes(item.id);
                 const checked = batchSelected.has(item.id) ? 'checked' : '';
-                const imgSrc = item.img || '';
-                const hasImg = imgSrc && imgSrc.length > 0;
+                const hasImg = item.img && item.img.length > 0;
                 html += `
                     <div class="product-card" data-id="${item.id}">
                         <div class="img-box">
-                            ${hasImg ? `<img class="product-img" src="${imgSrc}" alt="${item.id}" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.img-placeholder').style.display='flex'">` : ''}
+                            ${hasImg ? `<img class="product-img" src="${item.img}" alt="${item.id}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">` : ''}
                             <div class="img-placeholder" style="display:${hasImg ? 'none' : 'flex'};">
-                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 4"/>
-                                    <path d="M9 15l3-3 3 3"/>
-                                    <path d="M12 12v6"/>
+                                    <path d="M9 15l3-3 3 3"/><path d="M12 12v6"/>
                                 </svg>
                                 <span>Image pending</span>
                             </div>
                             <span class="model-tag">${item.id}</span>
-                            <button class="favorite-btn ${isFav?'active':''}" onclick="toggleFav('${item.id}')" title="${isFav?'Remove':'Add'}">${isFav?'♥':'♡'}</button>
-                            <input type="checkbox" class="product-check" onchange="toggleBatch('${item.id}')" ${checked} />
+                            <button class="favorite-btn ${fav ? 'active' : ''}" onclick="toggleFav('${item.id}')" title="${fav ? 'Remove' : 'Add'}">${fav ? '♥' : '♡'}</button>
+                            <input type="checkbox" class="product-check" onchange="toggleBatch('${item.id}')" ${checked}/>
                         </div>
                         <div class="product-info">
                             <div class="product-model">${item.id}</div>
                             <div class="product-price">${item.price}</div>
                             <div class="card-actions">
-                                <button class="order-btn" onclick="openProductModal('${item.id}')">${getLangText('viewDetails')}</button>
+                                <button class="order-btn" onclick="openProductModal('${item.id}')">${t('viewDetails')}</button>
                             </div>
                         </div>
                     </div>
                 `;
             });
             container.insertAdjacentHTML('afterbegin', html);
-            resultCount.textContent = total + ' ' + getLangText('products');
+            resultCount.textContent = total + ' ' + t('products');
             updatePagination(total, totalPages);
             updateBatchBar();
             updateBreadcrumb();
@@ -1978,41 +1880,39 @@
         function updatePagination(total, totalPages) {
             pagePrev.disabled = currentPage <= 1;
             pageNext.disabled = currentPage >= totalPages;
-            pageInfo.textContent = getLangText('page') + ' ' + currentPage + ' / ' + totalPages;
+            pageInfo.textContent = t('page') + ' ' + currentPage + ' / ' + totalPages;
 
-            let btnHtml = '';
-            const maxShow = 5;
-            let startPage = Math.max(1, currentPage - Math.floor(maxShow / 2));
-            let endPage = Math.min(totalPages, startPage + maxShow - 1);
-            if (endPage - startPage < maxShow - 1) startPage = Math.max(1, endPage - maxShow + 1);
+            let html = '';
+            const max = 5;
+            let start = Math.max(1, currentPage - Math.floor(max / 2));
+            let end = Math.min(totalPages, start + max - 1);
+            if (end - start < max - 1) start = Math.max(1, end - max + 1);
 
-            if (startPage > 1) {
-                btnHtml += `<button onclick="goPage(1)">1</button>`;
-                if (startPage > 2) btnHtml += `<span>…</span>`;
+            if (start > 1) {
+                html += `<button onclick="goPage(1)">1</button>`;
+                if (start > 2) html += `<span style="padding:0 4px;color:var(--text-secondary)">…</span>`;
             }
-            for (let i = startPage; i <= endPage; i++) {
-                btnHtml += `<button class="${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+            for (let i = start; i <= end; i++) {
+                html += `<button class="${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
             }
-            if (endPage < totalPages) {
-                if (endPage < totalPages - 1) btnHtml += `<span>…</span>`;
-                btnHtml += `<button onclick="goPage(${totalPages})">${totalPages}</button>`;
+            if (end < totalPages) {
+                if (end < totalPages - 1) html += `<span style="padding:0 4px;color:var(--text-secondary)">…</span>`;
+                html += `<button onclick="goPage(${totalPages})">${totalPages}</button>`;
             }
-            pageNumbers.innerHTML = btnHtml;
+            pageNumbers.innerHTML = html;
         }
 
         function goPage(page) {
-            const list = getFilteredProducts();
+            const list = getFiltered();
             const totalPages = Math.ceil(list.length / CONFIG.PER_PAGE) || 1;
-            if (page < 1) page = 1;
-            if (page > totalPages) page = totalPages;
-            currentPage = page;
+            currentPage = Math.max(1, Math.min(page, totalPages));
             renderProducts();
-            document.getElementById('productContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function updateBreadcrumb() {
-            const map = { 'all': 'breadAll', 'A': 'breadA', 'B': 'breadB', 'C': 'breadC' };
-            breadcrumbLabel.textContent = getLangText(map[currentFilter] || 'breadAll');
+            const map = { all: 'breadAll', A: 'breadA', B: 'breadB', C: 'breadC' };
+            breadcrumbLabel.textContent = t(map[currentFilter] || 'breadAll');
         }
 
         // ========== Batch Selection ==========
@@ -2025,34 +1925,40 @@
                 if (pid) cb.checked = batchSelected.has(pid);
             });
         }
+
         function updateBatchBar() {
             const count = batchSelected.size;
             batchCount.textContent = count;
-            if (count > 0) batchBar.classList.add('show');
-            else batchBar.classList.remove('show');
+            batchBar.classList.toggle('show', count > 0);
         }
+
         function batchCopy() {
-            if (batchSelected.size === 0) { showToast('No products selected'); return; }
+            if (batchSelected.size === 0) return showToast('No products selected');
             const list = PRODUCTS.filter(p => batchSelected.has(p.id));
             const groups = { A: [], B: [], C: [] };
             list.forEach(p => groups[p.type].push(p.id));
-            let text = '【A LED Mirror】\n' + groups.A.join('\n') + '\n\n';
-            text += '【B Smart Cabinet】\n' + groups.B.join('\n') + '\n\n';
-            text += '【C PVC Cabinet】\n' + groups.C.join('\n');
+            let text = '[A LED Mirror]\n' + groups.A.join('\n') + '\n\n';
+            text += '[B Smart Cabinet]\n' + groups.B.join('\n') + '\n\n';
+            text += '[C PVC Cabinet]\n' + groups.C.join('\n');
             copyToClipboard(text, 'Batch models copied!');
         }
+
         function batchWhatsApp() {
-            if (batchSelected.size === 0) { showToast('No products selected'); return; }
+            if (batchSelected.size === 0) return showToast('No products selected');
             const list = PRODUCTS.filter(p => batchSelected.has(p.id));
-            const groups = { A: [], B: [], C: [] };
-            list.forEach(p => groups[p.type].push(p.id + ' ' + p.price));
-            let msg = getLangText('whatsappBatch') + '\n\n';
-            if (groups.A.length) msg += '【A LED Mirror】\n' + groups.A.join('\n') + '\n\n';
-            if (groups.B.length) msg += '【B Smart Cabinet】\n' + groups.B.join('\n') + '\n\n';
-            if (groups.C.length) msg += '【C PVC Cabinet】\n' + groups.C.join('\n') + '\n\n';
-            msg += 'Please provide your quantity and destination.';
+            let msg = t('whatsappBatch') + '\n\n';
+            ['A', 'B', 'C'].forEach(type => {
+                const items = list.filter(p => p.type === type);
+                if (items.length) {
+                    msg += '[' + (type === 'A' ? 'LED Mirror' : type === 'B' ? 'Smart Cabinet' : 'PVC Cabinet') + ']\n';
+                    items.forEach(p => msg += p.id + ' ' + p.price + '\n');
+                    msg += '\n';
+                }
+            });
+            msg += 'Please provide quantity and destination.';
             window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
         }
+
         function batchClear() {
             batchSelected.clear();
             document.querySelectorAll('.product-check').forEach(cb => cb.checked = false);
@@ -2065,32 +1971,253 @@
             if (idx > -1) favorites.splice(idx, 1);
             else favorites.push(id);
             localStorage.setItem('favorites', JSON.stringify(favorites));
+
             document.querySelectorAll('.product-card').forEach(card => {
-                const pid = card.dataset.id;
-                if (pid === id) {
+                if (card.dataset.id === id) {
                     const btn = card.querySelector('.favorite-btn');
-                    if (btn) {
-                        const isFav = favorites.includes(id);
-                        btn.classList.toggle('active', isFav);
-                        btn.textContent = isFav ? '♥' : '♡';
-                        btn.title = isFav ? 'Remove' : 'Add';
-                    }
+                    const active = favorites.includes(id);
+                    btn.classList.toggle('active', active);
+                    btn.textContent = active ? '♥' : '♡';
+                    btn.title = active ? 'Remove' : 'Add';
                 }
             });
             if (document.getElementById('favModal').classList.contains('show')) renderFavModal();
         }
+
         function renderFavModal() {
             const list = document.getElementById('favList');
-            if (favorites.length === 0) { list.innerHTML = '<p>' + getLangText('noFav') + '</p>'; return; }
+            if (favorites.length === 0) {
+                list.innerHTML = '<p style="color:var(--text-secondary);text-align:center;padding:20px;">' + t('noFav') + '</p>';
+                return;
+            }
             let html = '';
             favorites.forEach(id => {
-                const p = PRODUCTS.find(p => p.id === id);
+                const p = PRODUCTS.find(x => x.id === id);
                 if (!p) return;
                 html += `<div class="fav-item"><span>${p.id} - ${p.name}</span><button class="fav-remove" onclick="removeFav('${id}')">×</button></div>`;
             });
             list.innerHTML = html;
         }
+
         function removeFav(id) {
             const idx = favorites.indexOf(id);
             if (idx > -1) favorites.splice(idx, 1);
-            localStorage.setItem('favorites', JSON.stringify(favorites
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            renderFavModal();
+            renderProducts();
+        }
+
+        function clearAllFavorites() {
+            if (favorites.length === 0) return;
+            if (confirm('Clear all favorites?')) {
+                favorites = [];
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                renderFavModal();
+                renderProducts();
+            }
+        }
+
+        function openFavModal() {
+            document.getElementById('favModal').classList.add('show');
+            document.body.classList.add('no-scroll');
+            renderFavModal();
+        }
+
+        function closeFavModal() {
+            document.getElementById('favModal').classList.remove('show');
+            document.body.classList.remove('no-scroll');
+        }
+
+        // ========== Product Modal ==========
+        function openProductModal(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            const modal = document.getElementById('productModal');
+            modal.dataset.pid = id;
+
+            document.getElementById('modalTitle').innerHTML =
+                p.name + ` <button class="copy-model-btn" onclick="copyModel()">${t('copyModel')}</button>`;
+
+            const moq = p.desc.match(/MOQ:\s*(\d+)/);
+            const typeLabel = p.type === 'A' ? 'LED Mirror' : p.type === 'B' ? 'Smart Cabinet' : 'PVC Cabinet';
+            document.getElementById('modalMeta').innerHTML = `
+                <span class="meta-item">${p.price}</span>
+                <span class="meta-item">MOQ: ${moq ? moq[1] : 'N/A'}</span>
+                <span class="meta-item">${typeLabel}</span>
+                <span class="meta-item">${p.id}</span>
+            `;
+
+            const img = document.getElementById('modalImg');
+            if (p.img) { img.src = p.img; img.style.display = 'block'; }
+            else img.style.display = 'none';
+
+            document.getElementById('modalContent').textContent = p.desc;
+            modal.classList.add('show');
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('show');
+            document.body.classList.remove('no-scroll');
+        }
+
+        function copyModel() {
+            const id = document.getElementById('productModal').dataset.pid;
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            copyToClipboard(p.id + ' ' + p.name + '\nPrice: ' + p.price + '\n' + p.desc, t('copySuccess'));
+        }
+
+        function contactWhatsApp() {
+            const id = document.getElementById('productModal').dataset.pid;
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            const text = t('whatsappMsg') + ' ' + p.id + ' - ' + p.name + ' (' + p.price + ')';
+            window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
+        }
+
+        function openImageFullscreen() {
+            const src = document.getElementById('modalImg').src;
+            if (src) window.open(src, '_blank');
+        }
+
+        // ========== OEM Modal ==========
+        function openOEMModal() {
+            document.getElementById('oemModal').classList.add('show');
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeOEMModal() {
+            document.getElementById('oemModal').classList.remove('show');
+            document.body.classList.remove('no-scroll');
+        }
+
+        function contactWhatsAppOEM() {
+            window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Hi, I would like to request an OEM/ODM custom quote.'), '_blank');
+        }
+
+        // ========== Inquiry Modal ==========
+        function openInquiryModal() {
+            document.getElementById('inquiryModal').classList.add('show');
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeInquiryModal() {
+            document.getElementById('inquiryModal').classList.remove('show');
+            document.body.classList.remove('no-scroll');
+        }
+
+        function submitInquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('inqName').value.trim();
+            const email = document.getElementById('inqEmail').value.trim();
+            if (!name || !email) return showToast('Please fill in name and email.');
+
+            const company = document.getElementById('inqCompany').value.trim();
+            const qty = document.getElementById('inqQty').value.trim();
+            const size = document.getElementById('inqSize').value.trim();
+            const msg = document.getElementById('inqMessage').value.trim();
+
+            let text = 'New Inquiry from ' + name + '\n';
+            if (company) text += 'Company: ' + company + '\n';
+            text += 'Email: ' + email + '\n';
+            if (qty) text += 'Quantity: ' + qty + ' pcs\n';
+            if (size) text += 'Requirements: ' + size + '\n';
+            if (msg) text += 'Message: ' + msg + '\n';
+            text += '\nPlease reply to my inquiry.';
+
+            window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
+            closeInquiryModal();
+            document.getElementById('inquiryForm').reset();
+        }
+
+        // ========== Catalog Modal ==========
+        function openCatalogModal() {
+            document.getElementById('catalogModal').classList.add('show');
+            document.body.classList.add('no-scroll');
+            renderCatalog();
+        }
+
+        function closeCatalogModal() {
+            document.getElementById('catalogModal').classList.remove('show');
+            document.body.classList.remove('no-scroll');
+        }
+
+        function renderCatalog() {
+            const wrap = document.getElementById('catalogContentWrap');
+            let html = '<table class="catalog-table"><thead><tr><th>Type</th><th>Model</th><th>Name</th><th>Price</th></tr></thead><tbody>';
+            ['A', 'B', 'C'].forEach(type => {
+                PRODUCTS.filter(p => p.type === type).forEach(p => {
+                    html += `<tr><td><span class="type-badge">${type}</span></td><td><strong>${p.id}</strong></td><td>${p.name}</td><td>${p.price}</td></tr>`;
+                });
+            });
+            html += '</tbody></table>';
+            wrap.innerHTML = html;
+        }
+
+        function copyCatalog() {
+            let text = t('catalogTitle') + '\n' + '='.repeat(40) + '\n\n';
+            const typeNames = { A: 'LED Mirror', B: 'Smart Cabinet', C: 'PVC Cabinet' };
+            ['A', 'B', 'C'].forEach(type => {
+                text += '--- ' + typeNames[type] + ' ---\n';
+                PRODUCTS.filter(p => p.type === type).forEach(p => {
+                    text += p.id + ' | ' + p.name + ' | ' + p.price + '\n';
+                });
+                text += '\n';
+            });
+            copyToClipboard(text, 'Catalog copied!');
+        }
+
+        // ========== Language & Theme ==========
+        function applyLang() {
+            document.querySelectorAll('[data-lang-key]').forEach(el => {
+                const key = el.dataset.langKey;
+                if (!key) return;
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    if (el.placeholder) el.placeholder = t(key);
+                } else el.textContent = t(key);
+            });
+            searchInput.placeholder = t('search');
+
+            const tabMap = { all: 'all', A: 'led', B: 'smart', C: 'pvc' };
+            filterTabs.forEach(tab => {
+                const k = tabMap[tab.dataset.filter];
+                if (k) tab.textContent = t(k);
+            });
+
+            updateBreadcrumb();
+            renderProducts();
+        }
+
+        function switchLang(lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+            localStorage.setItem('yl_lang', lang);
+            document.querySelectorAll('.lang-switch button').forEach(b => {
+                b.classList.toggle('active', b.dataset.lang === lang);
+            });
+            applyLang();
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            localStorage.setItem('yl_dark', String(darkMode));
+            document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : '');
+            document.getElementById('themeToggle').textContent = darkMode ? '☀️' : '🌓';
+        }
+
+        // ========== Filters ==========
+        function applyAdvancedFilter() {
+            priceMin = document.getElementById('priceMin').value;
+            priceMax = document.getElementById('priceMax').value;
+            filterMoq = document.getElementById('filterMoq').value;
+            sortBy = document.getElementById('sortSelect').value;
+            currentPage = 1;
+            renderProducts();
+        }
+
+        function resetAdvancedFilter() {
+            document.getElementById('priceMin').value = '';
+            document.getElementById('priceMax').value = '';
+            document.getElementById('filterMoq').value = '';
+            document.getElementById('sortSelect').value = 'default';
