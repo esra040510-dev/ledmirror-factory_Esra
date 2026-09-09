@@ -2221,3 +2221,181 @@
             document.getElementById('priceMax').value = '';
             document.getElementById('filterMoq').value = '';
             document.getElementById('sortSelect').value = 'default';
+                    priceMin = '';
+        priceMax = '';
+        filterMoq = '';
+        sortBy = 'default';
+        currentPage = 1;
+        renderProducts();
+    }
+
+    // ========== Search ==========
+    const handleSearch = debounce(() => {
+        searchKeyword = searchInput.value;
+        currentPage = 1;
+        renderProducts();
+    }, 300);
+
+    searchInput.addEventListener('input', handleSearch);
+
+    // ========== Filter Tabs ==========
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            filterTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            currentFilter = tab.dataset.filter;
+            currentPage = 1;
+            batchClear();
+            renderProducts();
+        });
+    });
+
+    // ========== Pagination ==========
+    pagePrev.addEventListener('click', () => {
+        if (currentPage > 1) goPage(currentPage - 1);
+    });
+
+    pageNext.addEventListener('click', () => {
+        const list = getFiltered();
+        const totalPages = Math.ceil(list.length / CONFIG.PER_PAGE) || 1;
+        if (currentPage < totalPages) goPage(currentPage + 1);
+    });
+
+    // ========== Header Scroll Effect ==========
+    const header = document.getElementById('siteHeader');
+    const handleScroll = throttle(() => {
+        if (window.scrollY > 60) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+
+        const backTop = document.getElementById('backTop');
+        if (backTop) {
+            if (window.scrollY > 300) backTop.classList.add('show');
+            else backTop.classList.remove('show');
+        }
+    }, 100);
+
+    window.addEventListener('scroll', handleScroll);
+
+    // ========== Language Switch ==========
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            switchLang(btn.dataset.lang);
+        });
+    });
+
+    // ========== Theme Toggle ==========
+    document.getElementById('themeToggle').addEventListener('click', toggleDarkMode);
+
+    // ========== Modal Close Events ==========
+    document.querySelectorAll('.modal-mask').forEach(modal => {
+        modal.addEventListener('click', e => {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+                document.body.classList.remove('no-scroll');
+            }
+        });
+    });
+
+    document.querySelectorAll('.close-modal').forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.closest('.modal-mask').classList.remove('show');
+            document.body.classList.remove('no-scroll');
+        });
+    });
+
+    // ========== Escape Key Close Modals ==========
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-mask.show').forEach(modal => {
+                modal.classList.remove('show');
+                document.body.classList.remove('no-scroll');
+            });
+        }
+    });
+
+    // ========== Copy Text Utilities ==========
+    function copyText(text) {
+        copyToClipboard(text, t('copySuccess'));
+    }
+
+    function copySitemap() {
+        const sitemap = `Esra LED Sanitary Mirror Factory Sitemap
+
+Home
+All Products
+- LED Mirror
+- Smart Mirror Cabinet
+- PVC Bathroom Cabinet
+
+OEM & ODM Custom Service
+Product Catalog
+Online Inquiry
+My Favorites
+
+Contact Us
+- WhatsApp: +86 17799215074
+- Email: esra040510@gmail.com
+- Website: https://ledmirror-factory-esra.pages.dev`;
+
+        copyToClipboard(sitemap, t('copySuccess'));
+    }
+
+    // ========== Favorites Button in Header ==========
+    function createFavButton() {
+        const headerControls = document.querySelector('.header-controls');
+        if (!headerControls) return;
+
+        const favBtn = document.createElement('button');
+        favBtn.className = 'theme-toggle';
+        favBtn.title = t('favorites');
+        favBtn.innerHTML = '♥';
+        favBtn.style.color = favorites.length > 0 ? '#F53F3F' : 'var(--text-regular)';
+
+        favBtn.addEventListener('click', openFavModal);
+
+        headerControls.insertBefore(favBtn, document.getElementById('themeToggle'));
+    }
+
+    function updateFavButton() {
+        const favBtn = document.querySelector('.header-controls .theme-toggle[title="My Favorites"], .header-controls .theme-toggle[title="Mes favoris"]');
+        if (favBtn) {
+            favBtn.style.color = favorites.length > 0 ? '#F53F3F' : 'var(--text-regular)';
+        }
+    }
+
+    // ========== Initialization ==========
+    function init() {
+        // Apply saved language
+        document.querySelectorAll('.lang-switch button').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === currentLang);
+        });
+
+        // Apply saved dark mode
+        if (darkMode) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeToggle').textContent = '☀️';
+        }
+
+        // Create favorites button
+        createFavButton();
+
+        // Render products
+        renderProducts();
+
+        // Update favorite button state
+        updateFavButton();
+    }
+
+    // ========== Override toggleFav to update header button ==========
+    const originalToggleFav = toggleFav;
+    toggleFav = function(id) {
+        originalToggleFav(id);
+        updateFavButton();
+    };
+
+    // ========== Start ==========
+    init();
+    </script>
+</body>
+</html>
+
