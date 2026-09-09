@@ -1052,7 +1052,7 @@
         .copy-toast.show {
             opacity: 1;
         }
-        /* ========== 一键回顶按钮 ========== */
+        /* ========== Back to top ========== */
         .back-top {
             position: fixed;
             bottom: 30px;
@@ -1067,7 +1067,7 @@
             border: none;
             box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
             cursor: pointer;
-            z-index: 999;
+            z-index: 99;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1085,12 +1085,8 @@
             background: #3b82f6;
             transform: translateY(-3px);
         }
-        /* 暗色模式适配 */
         [data-theme="dark"] .back-top {
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-        }
-        [data-theme="dark"] .back-top:hover {
-            background: #3b82f6;
         }
         /* ========== Responsive ========== */
         @media (max-width: 1200px) and (min-width: 900px) {
@@ -1370,6 +1366,7 @@
             <span class="oem-btn" onclick="openCatalogModal()">Catalog</span>
         </div>
     </header>
+
     <div class="advanced-filter no-print" id="advancedFilter">
         <div class="filter-group">
             <label data-lang-key="filterPrice">Price:</label>
@@ -1402,24 +1399,28 @@
             <button class="reset-filter" onclick="resetAdvancedFilter()" data-lang-key="reset">Reset</button>
         </div>
     </div>
+
     <div class="product-grid" id="productContainer">
         <div class="empty-state" id="emptyState">
             <span>🔍</span>
             <span data-lang-key="noResult">No products found. Try a different keyword.</span>
         </div>
     </div>
+
     <div class="pagination-wrap no-print" id="paginationWrap">
         <button id="pagePrev" disabled>‹</button>
         <div id="pageNumbers"></div>
         <button id="pageNext" disabled>›</button>
         <span class="page-info" id="pageInfo">Page 1 / 1</span>
     </div>
+
     <div class="batch-bar no-print" id="batchBar">
         <span class="batch-info">Selected <strong id="batchCount">0</strong> <span data-lang-key="products">products</span></span>
         <button class="batch-copy" onclick="batchCopy()" data-lang-key="batchCopy">Copy Models</button>
         <button class="batch-whatsapp" onclick="batchWhatsApp()" data-lang-key="batchInquiry">Batch Inquiry</button>
         <button class="batch-clear" onclick="batchClear()" data-lang-key="clear">Clear</button>
     </div>
+
     <!-- Modal: Product Details -->
     <div class="modal-mask" id="productModal">
         <div class="modal-box">
@@ -1433,9 +1434,10 @@
                 <img id="modalImg" src="" alt="Product Image" />
             </div>
             <div class="modal-text" id="modalContent"></div>
-            <button class="whatsapp-btn" onclick="contactWhatsApp()" data-lang-key="inquire">Inquire via WhatsApp</button>
+            <button class="whatsapp-btn" onclick="contactWhatsApp()" data-lang-key="inquire" style="background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">Inquire via WhatsApp</button>
         </div>
     </div>
+
     <!-- Modal: OEM -->
     <div class="modal-mask" id="oemModal">
         <div class="modal-box">
@@ -1443,35 +1445,30 @@
             <h2 class="modal-title" data-lang-key="oemTitle">OEM & ODM Custom Service</h2>
             <div class="oem-list">
                 <div class="oem-item">
-                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemSize">Custom Size & Shape</h4>
                         <p data-lang-key="oemSizeDesc">Round, square, rectangle, irregular shapes, any size 30–200cm</p>
                     </div>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemLogo">Custom Logo Printing</h4>
                         <p data-lang-key="oemLogoDesc">Silk screen, laser engraving, sticker logo</p>
                     </div>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemLight">Custom Light Options</h4>
                         <p data-lang-key="oemLightDesc">Warm/cool white, dimmable, 3000K–6500K</p>
                     </div>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemFunc">Custom Functions</h4>
                         <p data-lang-key="oemFuncDesc">Anti-fog, Bluetooth, touch switch, time display, magnifier</p>
                     </div>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemPack">Custom Packaging</h4>
                         <p data-lang-key="oemPackDesc">Brown/color/gift box, foam protection, export carton</p>
@@ -1484,9 +1481,10 @@
                 <p data-lang-key="oemInfo3">Bulk Production: 25–30 Days</p>
                 <p data-lang-key="oemInfo4">Shipping: Sea / air / express, DDP available</p>
             </div>
-            <button class="whatsapp-btn" onclick="contactWhatsAppOEM()" data-lang-key="getQuote">Get Custom Quote</button>
+            <button class="whatsapp-btn" onclick="contactWhatsAppOEM()" data-lang-key="getQuote" style="background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">Get Custom Quote</button>
         </div>
     </div>
+
     <!-- Modal: Inquiry -->
     <div class="modal-mask" id="inquiryModal">
         <div class="modal-box">
@@ -1517,10 +1515,11 @@
                 <input type="text" id="inqSize" placeholder="e.g. 80×100cm, round, with logo" />
                 <label data-lang-key="message">Additional Message</label>
                 <textarea id="inqMessage" placeholder="Tell us more about your project..."></textarea>
-                <button type="submit" class="whatsapp-btn" style="background:var(--primary);" data-lang-key="send">Send Inquiry via WhatsApp</button>
+                <button type="submit" style="background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;" data-lang-key="send">Send Inquiry via WhatsApp</button>
             </form>
         </div>
     </div>
+
     <!-- Modal: Favorites -->
     <div class="modal-mask" id="favModal">
         <div class="modal-box">
@@ -1533,20 +1532,20 @@
             </div>
         </div>
     </div>
+
     <!-- Modal: Catalog -->
     <div class="modal-mask" id="catalogModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeCatalogModal()">×</button>
             <h2 class="modal-title" data-lang-key="catalog">Product Catalog</h2>
-            <div class="catalog-table-wrap" id="catalogContentWrap">
-                <!-- 由 JS 动态生成表格 -->
-            </div>
+            <div class="catalog-table-wrap" id="catalogContentWrap"></div>
             <div class="catalog-actions">
                 <button class="catalog-copy" onclick="copyCatalog()" data-lang-key="copyAll">Copy All</button>
                 <button class="catalog-close" onclick="closeCatalogModal()" data-lang-key="close">Close</button>
             </div>
         </div>
     </div>
+
     <!-- Footer -->
     <footer>
         <div class="footer-grid">
@@ -1590,266 +1589,123 @@
         </div>
         <div class="copyright" data-lang-key="copyright">© 2026 Esra LED Sanitary Mirror Factory. All Rights Reserved.</div>
     </footer>
-    <button class="back-top" id="backTop" onclick="scrollToTop()" title="回到顶部">↑</button>
+
+    <button class="back-top" id="backTop" onclick="scrollToTop()" title="Back to top">↑</button>
     <div class="copy-toast" id="copyToast">Copied!</div>
+
     <script>
-        // ============================================================
-        // 全局配置 & 状态
-        // ============================================================
-        const CONFIG = { WHATSAPP: '8617799215074', PER_PAGE: 24 };
+        // ========== Global Config & State ==========
+        const CONFIG = { WHATSAPP: '8617799215074', PER_PAGE: 25 };
         let currentFilter = 'all';
         let currentPage = 1;
         let searchKeyword = '';
-        let priceMin = '',
-            priceMax = '',
-            filterMoq = '',
-            sortBy = 'default';
+        let priceMin = '', priceMax = '', filterMoq = '', sortBy = 'default';
         let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
         let currentLang = localStorage.getItem('yl_lang') || 'en';
         let darkMode = localStorage.getItem('yl_dark') === 'true';
         let batchSelected = new Set();
-        // ============================================================
-        // C系列尺寸映射（单位：毫米，从PDF提取）
-        // ============================================================
+
+        // ========== C Series Size Map ==========
         const cSizeMap = {};
         for (let i = 1; i <= 198; i++) cSizeMap[i] = { w: 800, h: 500 };
         const known = {
-            1: { w: 1000, h: 470 },
-            2: { w: 1000, h: 470 },
-            5: { w: 1000, h: 470 },
-            6: { w: 1000, h: 470 },
-            9: { w: 1000, h: 500 },
-            10: { w: 1000, h: 500 },
-            13: { w: 1000, h: 500 },
-            14: { w: 1000, h: 500 },
-            25: { w: 800, h: 500 },
-            39: { w: 1000, h: 470 },
-            40: { w: 1000, h: 470 },
-            41: { w: 1000, h: 470 },
-            42: { w: 1000, h: 470 },
-            43: { w: 1000, h: 470 },
-            44: { w: 1000, h: 470 },
-            69: { w: 800, h: 470 },
-            70: { w: 800, h: 470 },
-            73: { w: 800, h: 470 },
-            74: { w: 800, h: 470 },
-            77: { w: 800, h: 500 },
-            85: { w: 800, h: 500 },
-            93: { w: 800, h: 500 },
-            101: { w: 800, h: 470 },
-            120: { w: 460, h: 260 },
-            134: { w: 800, h: 470 },
-            140: { w: 800, h: 470 },
-            148: { w: 600, h: 470 },
-            156: { w: 800, h: 500 },
-            164: { w: 1000, h: 500 },
-            172: { w: 1000, h: 500 },
-            180: { w: 800, h: 470 },
-            188: { w: 800, h: 470 },
+            1: { w: 1000, h: 470 }, 2: { w: 1000, h: 470 },
+            5: { w: 1000, h: 470 }, 6: { w: 1000, h: 470 },
+            9: { w: 1000, h: 500 }, 10: { w: 1000, h: 500 },
+            13: { w: 1000, h: 500 }, 14: { w: 1000, h: 500 },
+            25: { w: 800, h: 500 }, 39: { w: 1000, h: 470 },
+            40: { w: 1000, h: 470 }, 41: { w: 1000, h: 470 },
+            42: { w: 1000, h: 470 }, 43: { w: 1000, h: 470 },
+            44: { w: 1000, h: 470 }, 69: { w: 800, h: 470 },
+            70: { w: 800, h: 470 }, 73: { w: 800, h: 470 },
+            74: { w: 800, h: 470 }, 77: { w: 800, h: 500 },
+            85: { w: 800, h: 500 }, 93: { w: 800, h: 500 },
+            101: { w: 800, h: 470 }, 120: { w: 460, h: 260 },
+            134: { w: 800, h: 470 }, 140: { w: 800, h: 470 },
+            148: { w: 600, h: 470 }, 156: { w: 800, h: 500 },
+            164: { w: 1000, h: 500 }, 172: { w: 1000, h: 500 },
+            180: { w: 800, h: 470 }, 188: { w: 800, h: 470 },
         };
         Object.assign(cSizeMap, known);
-        // ============================================================
-        // 产品数据 (A29 + B29 + C198)
-        // ============================================================
+
+        // ========== Product Data ==========
         const PRODUCTS = [];
-        // ============================================================
-        // A系列（29款）- 图片已替换为 GitHub 仓库实际地址
-        // ============================================================
+
+        // A Series (29 items)
         const aData = [
-            { id: 'A001', name: 'Model A001 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 50×50cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$14.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A001.jpg' },
-            { id: 'A002', name: 'Model A002 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 55×55cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$19.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A002.jpg' },
-            { id: 'A003', name: 'Model A003 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 60×60cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$18.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A003.jpg' },
-            { id: 'A004', name: 'Model A004 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 65×65cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$21.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A004.jpg' },
-            { id: 'A005', name: 'Model A005 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 70×70cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$18.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A005.jpg' },
-            { id: 'A006', name: 'Model A006 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 75×75cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$20.00', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A006.png' },
-            { id: 'A007', name: 'Model A007 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 80×80cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$20.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A007.png' },
-            { id: 'A008', name: 'Model A008 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 85×85cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$21.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A008.png' },
-            { id: 'A009', name: 'Model A009 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 90×90cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$22.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A009.png' },
-            { id: 'A010', name: 'Model A010 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 95×95cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$23.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A010.png' },
-            { id: 'A011', name: 'Model A011 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 100×100cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$24.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A011.png' },
-            { id: 'A012', name: 'Model A012 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 105×105cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$26.40', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A012.jpg' },
-            { id: 'A013', name: 'Model A013 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 110×110cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$27.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A013.jpg' },
-            { id: 'A014', name: 'Model A014 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 115×115cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$29.40', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A014.jpg' },
-            { id: 'A015', name: 'Model A015 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 120×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$30.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A015.jpg' },
-            { id: 'A016', name: 'Model A016 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 50×70cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$18.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A016.jpg' },
-            { id: 'A017', name: 'Model A017 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 60×80cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$17.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A017.png' },
-            { id: 'A018', name: 'Model A018 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 70×90cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$19.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A018.png' },
-            { id: 'A019', name: 'Model A019 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 80×100cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$21.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A019.png' },
-            { id: 'A020', name: 'Model A020 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 90×110cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$24.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A020.png' },
-            { id: 'A021', name: 'Model A021 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 100×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$27.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A021.png' },
-            { id: 'A022', name: 'Model A022 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 50×80cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$16.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A022.png' },
-            { id: 'A023', name: 'Model A023 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 60×90cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$19.40', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A023.jpg' },
-            { id: 'A024', name: 'Model A024 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 70×100cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$21.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A024.jpg' },
-            { id: 'A025', name: 'Model A025 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 80×110cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$25.40', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A025.jpg' },
-            { id: 'A026', name: 'Model A026 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 90×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$28.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A026.jpg' },
-            { id: 'A027', name: 'Model A027 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 60×100cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$37.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A027.jpg' },
-            { id: 'A028', name: 'Model A028 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 70×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$32.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A028.jpg' },
-            { id: 'A029', name: 'Model A029 LED Anti-Fog Bathroom Mirror',
-                desc: 'Material: Paulownia Frame Mirror\nSize: 80×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs',
-                price: '$42.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A029.jpg' }
+            { id: 'A001', name: 'Model A001 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 50×50cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$14.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A001.jpg' },
+            { id: 'A002', name: 'Model A002 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 55×55cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$19.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A002.jpg' },
+            { id: 'A003', name: 'Model A003 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 60×60cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$18.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A003.jpg' },
+            { id: 'A004', name: 'Model A004 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 65×65cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$21.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A004.jpg' },
+            { id: 'A005', name: 'Model A005 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 70×70cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$18.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A005.jpg' },
+            { id: 'A006', name: 'Model A006 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 75×75cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$20.00', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A006.png' },
+            { id: 'A007', name: 'Model A007 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 80×80cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$20.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A007.png' },
+            { id: 'A008', name: 'Model A008 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 85×85cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$21.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A008.png' },
+            { id: 'A009', name: 'Model A009 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 90×90cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$22.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A009.png' },
+            { id: 'A010', name: 'Model A010 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 95×95cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$23.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A010.png' },
+            { id: 'A011', name: 'Model A011 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 100×100cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$24.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A011.png' },
+            { id: 'A012', name: 'Model A012 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 105×105cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$26.40', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A012.jpg' },
+            { id: 'A013', name: 'Model A013 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 110×110cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$27.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A013.jpg' },
+            { id: 'A014', name: 'Model A014 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 115×115cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$29.40', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A014.jpg' },
+            { id: 'A015', name: 'Model A015 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 120×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$30.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A015.jpg' },
+            { id: 'A016', name: 'Model A016 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 50×70cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$18.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A016.jpg' },
+            { id: 'A017', name: 'Model A017 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 60×80cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$17.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A017.png' },
+            { id: 'A018', name: 'Model A018 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 70×90cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$19.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A018.png' },
+            { id: 'A019', name: 'Model A019 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 80×100cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$21.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A019.png' },
+            { id: 'A020', name: 'Model A020 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 90×110cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$24.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A020.png' },
+            { id: 'A021', name: 'Model A021 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 100×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$27.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A021.png' },
+            { id: 'A022', name: 'Model A022 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 50×80cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$16.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A022.png' },
+            { id: 'A023', name: 'Model A023 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 60×90cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$19.40', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A023.jpg' },
+            { id: 'A024', name: 'Model A024 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 70×100cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$21.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A024.jpg' },
+            { id: 'A025', name: 'Model A025 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 80×110cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$25.40', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A025.jpg' },
+            { id: 'A026', name: 'Model A026 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 90×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$28.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A026.jpg' },
+            { id: 'A027', name: 'Model A027 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 60×100cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$37.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A027.jpg' },
+            { id: 'A028', name: 'Model A028 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 70×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$32.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A028.jpg' },
+            { id: 'A029', name: 'Model A029 LED Anti-Fog Bathroom Mirror', desc: 'Material: Paulownia Frame Mirror\nSize: 80×120cm | LED + Anti-Fog + Storage\nWarranty: 2 Years | MOQ: 300pcs', price: '$42.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A029.jpg' }
         ];
         aData.forEach(p => { PRODUCTS.push({ id: p.id, type: 'A', name: p.name, desc: p.desc, price: p.price, img: p.img }); });
-        // ============================================================
-        // B系列（29款）- 图片路径已更新为 GitHub 仓库实际地址
-        // ============================================================
+
+        // B Series (29 items)
         const bData = [
-            { id: 'B001', name: 'Model B001 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 70×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$107.65', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B001.jpg' },
-            { id: 'B002', name: 'Model B002 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 50×60cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$95.56', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B002.jpg' },
-            { id: 'B003', name: 'Model B003 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 50×70cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$104.03', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B003.jpg' },
-            { id: 'B004', name: 'Model B004 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 55×70cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$110.07', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B004.jpg' },
-            { id: 'B005', name: 'Model B005 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 60×70cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$116.12', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B005.jpg' },
-            { id: 'B006', name: 'Model B006 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 60×80cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$123.38', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B006.jpg' },
-            { id: 'B007', name: 'Model B007 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 65×80cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$129.43', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B007.jpg' },
-            { id: 'B008', name: 'Model B008 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 60×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$133.06', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B008.jpg' },
-            { id: 'B009', name: 'Model B009 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 70×80cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$124.59', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B009.jpg' },
-            { id: 'B010', name: 'Model B010 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 75×85cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$130.64', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B010.jpg' },
-            { id: 'B011', name: 'Model B011 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 70×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$142.73', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B011.jpg' },
-            { id: 'B012', name: 'Model B012 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 80×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$135.48', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B012.jpg' },
-            { id: 'B013', name: 'Model B013 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 75×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$143.94', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B013.jpg' },
-            { id: 'B014', name: 'Model B014 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 80×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$151.20', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B014.jpg' },
-            { id: 'B015', name: 'Model B015 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 85×95cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$153.62', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B015.jpg' },
-            { id: 'B016', name: 'Model B016 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 90×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$154.83', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B016.jpg' },
-            { id: 'B017', name: 'Model B017 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 85×105cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$163.30', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B017.jpg' },
-            { id: 'B018', name: 'Model B018 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 90×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$166.92', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B018.jpg' },
-            { id: 'B019', name: 'Model B019 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 95×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$171.76', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B019.jpg' },
-            { id: 'B020', name: 'Model B020 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 90×110cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$179.02', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B020.jpg' },
-            { id: 'B021', name: 'Model B021 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 100×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$181.44', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B021.jpg' },
-            { id: 'B022', name: 'Model B022 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 95×115cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$188.70', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B022.jpg' },
-            { id: 'B023', name: 'Model B023 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 100×110cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$192.33', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B023.jpg' },
-            { id: 'B024', name: 'Model B024 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 105×115cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$203.21', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B024.jpg' },
-            { id: 'B025', name: 'Model B025 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 110×120cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$211.68', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B025.jpg' },
-            { id: 'B026', name: 'Model B026 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 115×125cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$220.15', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B026.jpg' },
-            { id: 'B027', name: 'Model B027 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 120×130cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$228.61', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B027.jpg' },
-            { id: 'B028', name: 'Model B028 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 100×140cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$224.99', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B028.jpg' },
-            { id: 'B029', name: 'Model B029 Premium Solid Wood Mirror Cabinet',
-                desc: 'Material: Solid Wood + Paulownia Frame\nSize: 120×150cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs',
-                price: '$228.61', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B029.jpg' }
+            { id: 'B001', name: 'Model B001 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 70×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$107.65', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B001.jpg' },
+            { id: 'B002', name: 'Model B002 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 50×60cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$95.56', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B002.jpg' },
+            { id: 'B003', name: 'Model B003 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 50×70cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$104.03', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B003.jpg' },
+            { id: 'B004', name: 'Model B004 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 55×70cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$110.07', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B004.jpg' },
+            { id: 'B005', name: 'Model B005 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 60×70cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$116.12', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B005.jpg' },
+            { id: 'B006', name: 'Model B006 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 60×80cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$123.38', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B006.jpg' },
+            { id: 'B007', name: 'Model B007 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 65×80cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$129.43', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B007.jpg' },
+            { id: 'B008', name: 'Model B008 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 60×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$133.06', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B008.jpg' },
+            { id: 'B009', name: 'Model B009 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 70×80cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$124.59', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B009.jpg' },
+            { id: 'B010', name: 'Model B010 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 75×85cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$130.64', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B010.jpg' },
+            { id: 'B011', name: 'Model B011 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 70×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$142.73', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B011.jpg' },
+            { id: 'B012', name: 'Model B012 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 80×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$135.48', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B012.jpg' },
+            { id: 'B013', name: 'Model B013 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 75×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$143.94', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B013.jpg' },
+            { id: 'B014', name: 'Model B014 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 80×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$151.20', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B014.jpg' },
+            { id: 'B015', name: 'Model B015 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 85×95cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$153.62', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B015.jpg' },
+            { id: 'B016', name: 'Model B016 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 90×90cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$154.83', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B016.jpg' },
+            { id: 'B017', name: 'Model B017 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 85×105cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$163.30', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B017.jpg' },
+            { id: 'B018', name: 'Model B018 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 90×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$166.92', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B018.jpg' },
+            { id: 'B019', name: 'Model B019 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 95×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$171.76', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B019.jpg' },
+            { id: 'B020', name: 'Model B020 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 90×110cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$179.02', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B020.jpg' },
+            { id: 'B021', name: 'Model B021 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 100×100cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$181.44', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B021.jpg' },
+            { id: 'B022', name: 'Model B022 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 95×115cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$188.70', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B022.jpg' },
+            { id: 'B023', name: 'Model B023 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 100×110cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$192.33', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B023.jpg' },
+            { id: 'B024', name: 'Model B024 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 105×115cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$203.21', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B024.jpg' },
+            { id: 'B025', name: 'Model B025 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 110×120cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$211.68', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B025.jpg' },
+            { id: 'B026', name: 'Model B026 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 115×125cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$220.15', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B026.jpg' },
+            { id: 'B027', name: 'Model B027 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 120×130cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$228.61', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B027.jpg' },
+            { id: 'B028', name: 'Model B028 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 100×140cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$224.99', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B028.jpg' },
+            { id: 'B029', name: 'Model B029 Premium Solid Wood Mirror Cabinet', desc: 'Material: Solid Wood + Paulownia Frame\nSize: 120×150cm | Full Storage Cabinet\nWarranty: 2 Years | MOQ: 100pcs', price: '$228.61', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B029.jpg' }
         ];
         bData.forEach(p => { PRODUCTS.push({ id: p.id, type: 'B', name: p.name, desc: p.desc, price: p.price, img: p.img }); });
-        // ============================================================
-        // C系列：跳过 i=8（便宜的C008），保留后面单独添加的C008（贵的）
-        // 并应用价格调整：>150 降价10%，<50 涨价30%
-        // ============================================================
+
+        // C Series
         const cIdMap = {};
-        for (let i = 1; i <= 195; i++) {
-            cIdMap[i] = 'C' + String(i).padStart(3, '0');
-        }
+        for (let i = 1; i <= 195; i++) cIdMap[i] = 'C' + String(i).padStart(3, '0');
         cIdMap[196] = 'C007';
         cIdMap[197] = 'C003';
         cIdMap[198] = 'C004';
-        // 处理 1~195，跳过 i=8（便宜的C008）
+
         for (let i = 1; i <= 195; i++) {
             if (i === 8) continue;
             const sizeMm = cSizeMap[i] || { w: 800, h: 500 };
@@ -1864,23 +1720,15 @@
             const formattedPrice = '$' + price.toFixed(2);
             const displayId = cIdMap[i];
             let imgPath = '';
-            if (i >= 1 && i <= 100) {
-                imgPath = '/PHOTO/C/PVC1(C001_C100)/' + displayId + '.jpg';
-            } else if (i >= 101 && i <= 195) {
-                imgPath = '/PHOTO/C/PVC2(C101_C195)/' + displayId + '.jpg';
-            }
+            if (i >= 1 && i <= 100) imgPath = '/PHOTO/C/PVC1(C001_C100)/' + displayId + '.jpg';
+            else if (i >= 101 && i <= 195) imgPath = '/PHOTO/C/PVC2(C101_C195)/' + displayId + '.jpg';
             PRODUCTS.push({
-                id: displayId,
-                type: 'C',
-                name: i + ' PVC Bathroom Cabinet',
+                id: displayId, type: 'C', name: i + ' PVC Bathroom Cabinet',
                 desc: 'Size: ' + wCm.toFixed(0) + '×' + hCm.toFixed(0) + 'cm\nMaterial: PVC\nMOQ: 200pcs',
-                price: formattedPrice,
-                img: imgPath,
-                _num: i,
-                _sizeCm: { w: wCm, h: hCm }
+                price: formattedPrice, img: imgPath, _num: i, _sizeCm: { w: wCm, h: hCm }
             });
         }
-        // 新增 C008（贵的，与C005尺寸一致）并应用价格调整
+
         const c005Size = cSizeMap[5] || { w: 1000, h: 470 };
         const wCmC008 = c005Size.w / 10;
         const hCmC008 = c005Size.h / 10;
@@ -1888,85 +1736,43 @@
         let priceC008 = (82.00 * areaCm2C008) / 3500;
         if (priceC008 > 150) priceC008 = priceC008 * 0.9;
         if (priceC008 < 50) priceC008 = priceC008 * 1.3;
-        const formattedPriceC008 = '$' + priceC008.toFixed(2);
-        const imgPathC008 = '/PHOTO/C/PVC1(C001_C100)/C008.jpg';
         PRODUCTS.push({
-            id: 'C008',
-            type: 'C',
-            name: '8 PVC Bathroom Cabinet',
+            id: 'C008', type: 'C', name: '8 PVC Bathroom Cabinet',
             desc: 'Size: ' + wCmC008.toFixed(0) + '×' + hCmC008.toFixed(0) + 'cm\nMaterial: PVC\nMOQ: 200pcs',
-            price: formattedPriceC008,
-            img: imgPathC008,
-            _num: 8,
-            _sizeCm: { w: wCmC008, h: hCmC008 }
+            price: '$' + priceC008.toFixed(2), img: '/PHOTO/C/PVC1(C001_C100)/C008.jpg',
+            _num: 8, _sizeCm: { w: wCmC008, h: hCmC008 }
         });
-        // 修正 196~198 的图片路径
+
         for (let i = 0; i < PRODUCTS.length; i++) {
             const p = PRODUCTS[i];
             if (p._num === 196 || p._num === 197 || p._num === 198) {
                 p.img = '/PHOTO/C/PVC1(C001_C100)/' + p.id + '.jpg';
             }
         }
-        // ============================================================
-        // 语言映射 (EN/FR)
-        // ============================================================
+
+        // ========== Language Map ==========
         const LANG = {
             en: {
-                all: 'All Products',
-                led: 'LED Mirror',
-                smart: 'Smart Mirror Cabinet',
-                pvc: 'PVC Bathroom Cabinet',
-                search: 'Search model / size / material...',
-                viewDetails: 'View Details',
-                copyModel: 'Copy Model',
-                inquire: 'Inquire via WhatsApp',
-                oemTitle: 'OEM & ODM Custom Service',
-                oemSize: 'Custom Size & Shape',
-                oemSizeDesc: 'Round, square, rectangle, irregular shapes, any size 30–200cm',
-                oemLogo: 'Custom Logo Printing',
-                oemLogoDesc: 'Silk screen, laser engraving, sticker logo',
-                oemLight: 'Custom Light Options',
-                oemLightDesc: 'Warm/cool white, dimmable, 3000K–6500K',
-                oemFunc: 'Custom Functions',
-                oemFuncDesc: 'Anti-fog, Bluetooth, touch switch, time display, magnifier',
-                oemPack: 'Custom Packaging',
-                oemPackDesc: 'Brown/color/gift box, foam protection, export carton',
-                oemInfo1: 'MOQ for Custom: 100pcs',
-                oemInfo2: 'Sample Lead Time: 7–10 Days',
-                oemInfo3: 'Bulk Production: 25–30 Days',
-                oemInfo4: 'Shipping: Sea / air / express, DDP available',
-                getQuote: 'Get Custom Quote',
-                inquiry: 'Online Inquiry',
-                name: 'Full Name *',
-                company: 'Company',
-                email: 'Email *',
-                qty: 'Quantity (pcs)',
-                sizeReq: 'Size / Custom Requirements',
-                message: 'Additional Message',
-                send: 'Send Inquiry via WhatsApp',
-                favorites: 'My Favorites',
-                clearAll: 'Clear All',
-                close: 'Close',
-                catalog: 'Product Catalog',
-                copyAll: 'Copy All',
-                noFav: 'No favorites yet.',
-                selected: 'Selected',
-                products: 'products',
-                batchCopy: 'Copy Models',
-                batchInquiry: 'Batch Inquiry',
-                clear: 'Clear',
-                filterPrice: 'Price:',
-                filterMoq: 'MOQ:',
-                sort: 'Sort:',
-                apply: 'Apply',
-                reset: 'Reset',
-                page: 'Page',
-                of: 'of',
-                noResult: 'No products found. Try a different keyword.',
-                copySuccess: 'Copied successfully!',
-                whatsappMsg: 'Hi, I want to inquire',
-                whatsappBatch: 'Hi, I am interested in the following products:',
-                catalogTitle: 'Product Catalog',
+                all: 'All Products', led: 'LED Mirror', smart: 'Smart Mirror Cabinet', pvc: 'PVC Bathroom Cabinet',
+                search: 'Search model / size / material...', viewDetails: 'View Details', copyModel: 'Copy Model',
+                inquire: 'Inquire via WhatsApp', oemTitle: 'OEM & ODM Custom Service',
+                oemSize: 'Custom Size & Shape', oemSizeDesc: 'Round, square, rectangle, irregular shapes, any size 30–200cm',
+                oemLogo: 'Custom Logo Printing', oemLogoDesc: 'Silk screen, laser engraving, sticker logo',
+                oemLight: 'Custom Light Options', oemLightDesc: 'Warm/cool white, dimmable, 3000K–6500K',
+                oemFunc: 'Custom Functions', oemFuncDesc: 'Anti-fog, Bluetooth, touch switch, time display, magnifier',
+                oemPack: 'Custom Packaging', oemPackDesc: 'Brown/color/gift box, foam protection, export carton',
+                oemInfo1: 'MOQ for Custom: 100pcs', oemInfo2: 'Sample Lead Time: 7–10 Days',
+                oemInfo3: 'Bulk Production: 25–30 Days', oemInfo4: 'Shipping: Sea / air / express, DDP available',
+                getQuote: 'Get Custom Quote', inquiry: 'Online Inquiry', name: 'Full Name *', company: 'Company',
+                email: 'Email *', qty: 'Quantity (pcs)', sizeReq: 'Size / Custom Requirements',
+                message: 'Additional Message', send: 'Send Inquiry via WhatsApp', favorites: 'My Favorites',
+                clearAll: 'Clear All', close: 'Close', catalog: 'Product Catalog', copyAll: 'Copy All',
+                noFav: 'No favorites yet.', selected: 'Selected', products: 'products',
+                batchCopy: 'Copy Models', batchInquiry: 'Batch Inquiry', clear: 'Clear',
+                filterPrice: 'Price:', filterMoq: 'MOQ:', sort: 'Sort:', apply: 'Apply', reset: 'Reset',
+                page: 'Page', of: 'of', noResult: 'No products found. Try a different keyword.',
+                copySuccess: 'Copied successfully!', whatsappMsg: 'Hi, I want to inquire',
+                whatsappBatch: 'Hi, I am interested in the following products:', catalogTitle: 'Product Catalog',
                 faq1q: 'What is the MOQ for standard products?',
                 faq1a: 'Standard MOQ: 50pcs for PVC cabinets, 100pcs for smart mirror cabinets, 500pcs for LED mirrors. OEM/ODM MOQ starts from 100pcs.',
                 faq2q: 'How long is the sample lead time?',
@@ -1979,98 +1785,39 @@
                 faq5a: '2-year warranty against manufacturing defects. After-sales technical support and spare parts provided.',
                 faq6q: 'Can I get a bulk discount for large projects?',
                 faq6a: 'Yes, for projects ≥1000pcs, special discounts apply. Contact us with your project details.',
-                contact: 'Contact Us',
-                factory: 'Factory Info',
-                productsLabel: 'Our Products',
-                follow: 'Follow Us',
+                contact: 'Contact Us', factory: 'Factory Info', productsLabel: 'Our Products', follow: 'Follow Us',
                 copyright: '© 2026 Esra LED Sanitary Mirror Factory. All Rights Reserved.',
-                breadAll: 'All Products',
-                breadA: 'LED Mirror',
-                breadB: 'Smart Mirror Cabinet',
-                breadC: 'PVC Bathroom Cabinet'
+                breadAll: 'All Products', breadA: 'LED Mirror', breadB: 'Smart Mirror Cabinet', breadC: 'PVC Bathroom Cabinet'
             },
             fr: {
-                all: 'Tous les produits',
-                led: 'Miroir LED',
-                smart: 'Armoire miroir intelligent',
-                pvc: 'Armoire PVC',
-                search: 'Rechercher modèle / taille / matériau...',
-                viewDetails: 'Voir les détails',
-                copyModel: 'Copier le modèle',
-                inquire: 'Demander via WhatsApp',
-                oemTitle: 'Service OEM & ODM sur mesure',
-                oemSize: 'Taille et forme personnalisées',
-                oemSizeDesc: 'Rond, carré, rectangulaire, formes irrégulières, taille 30–200cm',
-                oemLogo: 'Impression de logo personnalisé',
-                oemLogoDesc: 'Sérigraphie, gravure laser, autocollant logo',
-                oemLight: "Options d'éclairage personnalisées",
-                oemLightDesc: 'Blanc chaud/froid, gradable, 3000K–6500K',
-                oemFunc: 'Fonctions personnalisées',
-                oemFuncDesc: 'Antibuée, Bluetooth, interrupteur tactile, affichage heure, miroir grossissant',
-                oemPack: 'Emballage personnalisé',
-                oemPackDesc: 'Carton brun/couleur/boîte cadeau, protection mousse, carton export',
-                oemInfo1: 'Quantité minimum pour personnalisation : 100pcs',
-                oemInfo2: "Délai d'échantillon : 7–10 jours",
-                oemInfo3: 'Production en série : 25–30 jours',
-                oemInfo4: 'Expédition : mer / air / express, DDP disponible',
-                getQuote: 'Obtenir un devis personnalisé',
-                inquiry: 'Demande en ligne',
-                name: 'Nom complet *',
-                company: 'Société',
-                email: 'Email *',
-                qty: 'Quantité (pcs)',
-                sizeReq: 'Taille / Exigences personnalisées',
-                message: 'Message supplémentaire',
-                send: "Envoyer la demande via WhatsApp",
-                favorites: 'Mes favoris',
-                clearAll: 'Tout effacer',
-                close: 'Fermer',
-                catalog: 'Catalogue des produits',
-                copyAll: 'Tout copier',
-                noFav: 'Aucun favori pour le moment.',
-                selected: 'Sélectionné(s)',
-                products: 'produits',
-                batchCopy: 'Copier les modèles',
-                batchInquiry: 'Demande groupée',
-                clear: 'Effacer',
-                filterPrice: 'Prix :',
-                filterMoq: 'Quantité minimum :',
-                sort: 'Trier :',
-                apply: 'Appliquer',
-                reset: 'Réinitialiser',
-                page: 'Page',
-                of: 'sur',
-                noResult: 'Aucun produit trouvé. Essayez un autre mot-clé.',
-                copySuccess: 'Copié avec succès !',
-                whatsappMsg: 'Bonjour, je souhaite me renseigner sur',
-                whatsappBatch: 'Bonjour, je suis intéressé par les produits suivants :',
-                catalogTitle: 'Catalogue des produits',
-                faq1q: 'Quelle est la quantité minimum pour les produits standards ?',
-                faq1a: 'Quantité minimum : 50pcs pour armoires PVC, 100pcs pour armoires miroir intelligentes, 500pcs pour miroirs LED. OEM/ODM à partir de 100pcs.',
-                faq2q: 'Quel est le délai pour les échantillons ?',
-                faq2a: "Délai échantillon : 7-10 jours ouvrables. Production en série : 25-30 jours après approbation.",
-                faq3q: 'Proposez-vous des services OEM/ODM ?',
-                faq3a: 'Oui, nous proposons taille, forme, logo, couleur de lumière, emballage, antibuée, Bluetooth, interrupteur tactile, etc.',
-                faq4q: "Quelles méthodes d'expédition proposez-vous ?",
-                faq4a: "Expédition par mer, air ou express (DHL/FedEx). Service DDP porte-à-porte disponible pour de nombreux pays.",
-                faq5q: 'Quelle est la période de garantie ?',
-                faq5a: 'Garantie 2 ans contre les défauts de fabrication. Support technique après-vente et pièces détachées fournis.',
-                faq6q: 'Puis-je obtenir une remise pour les grands projets ?',
-                faq6a: 'Oui, pour les projets ≥1000pcs, des remises spéciales s\'appliquent. Contactez-nous avec les détails de votre projet.',
-                contact: 'Contactez-nous',
-                factory: 'Informations usine',
-                productsLabel: 'Nos produits',
-                follow: 'Suivez-nous',
+                all: 'Tous les produits', led: 'Miroir LED', smart: 'Armoire miroir intelligent', pvc: 'Armoire PVC',
+                search: 'Rechercher modèle / taille / matériau...', viewDetails: 'Voir les détails', copyModel: 'Copier le modèle',
+                inquire: 'Demander via WhatsApp', oemTitle: 'Service OEM & ODM sur mesure',
+                oemSize: 'Taille et forme personnalisées', oemSizeDesc: 'Rond, carré, rectangulaire, formes irrégulières, taille 30–200cm',
+                oemLogo: 'Impression de logo personnalisé', oemLogoDesc: 'Sérigraphie, gravure laser, autocollant logo',
+                oemLight: "Options d'éclairage personnalisées", oemLightDesc: 'Blanc chaud/froid, gradable, 3000K–6500K',
+                oemFunc: 'Fonctions personnalisées', oemFuncDesc: 'Antibuée, Bluetooth, interrupteur tactile, affichage heure, miroir grossissant',
+                oemPack: 'Emballage personnalisé', oemPackDesc: 'Carton brun/couleur/boîte cadeau, protection mousse, carton export',
+                oemInfo1: 'Quantité minimum pour personnalisation : 100pcs', oemInfo2: "Délai d'échantillon : 7–10 jours",
+                oemInfo3: 'Production en série : 25–30 jours', oemInfo4: 'Expédition : mer / air / express, DDP disponible',
+                getQuote: 'Obtenir un devis personnalisé', inquiry: 'Demande en ligne', name: 'Nom complet *',
+                company: 'Société', email: 'Email *', qty: 'Quantité (pcs)',
+                sizeReq: 'Taille / Exigences personnalisées', message: 'Message supplémentaire',
+                send: "Envoyer la demande via WhatsApp", favorites: 'Mes favoris',
+                clearAll: 'Tout effacer', close: 'Fermer', catalog: 'Catalogue des produits', copyAll: 'Tout copier',
+                noFav: 'Aucun favori pour le moment.', selected: 'Sélectionné(s)', products: 'produits',
+                batchCopy: 'Copier les modèles', batchInquiry: 'Demande groupée', clear: 'Effacer',
+                filterPrice: 'Prix :', filterMoq: 'Quantité minimum :', sort: 'Trier :', apply: 'Appliquer', reset: 'Réinitialiser',
+                page: 'Page', of: 'sur', noResult: 'Aucun produit trouvé. Essayez un autre mot-clé.',
+                copySuccess: 'Copié avec succès !', whatsappMsg: 'Bonjour, je souhaite me renseigner sur',
+                whatsappBatch: 'Bonjour, je suis intéressé par les produits suivants :', catalogTitle: 'Catalogue des produits',
+                contact: 'Contactez-nous', factory: 'Informations usine', productsLabel: 'Nos produits', follow: 'Suivez-nous',
                 copyright: '© 2026 Esra LED Sanitary Mirror Factory. Tous droits réservés.',
-                breadAll: 'Tous les produits',
-                breadA: 'Miroir LED',
-                breadB: 'Armoire miroir intelligent',
-                breadC: 'Armoire PVC'
+                breadAll: 'Tous les produits', breadA: 'Miroir LED', breadB: 'Armoire miroir intelligent', breadC: 'Armoire PVC'
             }
         };
-        // ============================================================
-        // 工具函数
-        // ============================================================
+
+        // ========== Utility Functions ==========
         function debounce(fn, delay) {
             let t;
             return function(...a) {
@@ -2081,15 +1828,8 @@
         function throttle(fn, limit) {
             let inThrottle = false;
             return function(...a) {
-                if (!inThrottle) {
-                    fn.apply(this, a);
-                    inThrottle = true;
-                    setTimeout(() => (inThrottle = false), limit);
-                }
+                if (!inThrottle) { fn.apply(this, a); inThrottle = true; setTimeout(() => inThrottle = false, limit); }
             };
-        }
-        function getSvgPlaceholder() {
-            return `<svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm1-13h-2v6h2V7zm0 8h-2v2h2v-2z" fill="#c890a0"/></svg>`;
         }
         function showToast(msg) {
             const t = document.getElementById('copyToast');
@@ -2103,60 +1843,31 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text)
                     .then(() => showToast(successMsg || 'Copied!'))
-                    .catch(() => {
-                        const ta = document.createElement('textarea');
-                        ta.value = text;
-                        ta.style.position = 'fixed';
-                        ta.style.opacity = '0';
-                        document.body.appendChild(ta);
-                        ta.select();
-                        try {
-                            document.execCommand('copy');
-                            showToast(successMsg || 'Copied!');
-                        } catch (e) {
-                            showToast('Copy failed');
-                        }
-                        document.body.removeChild(ta);
-                    });
+                    .catch(() => fallbackCopy(text, successMsg));
             } else {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                try {
-                    document.execCommand('copy');
-                    showToast(successMsg || 'Copied!');
-                } catch (e) {
-                    showToast('Copy failed');
-                }
-                document.body.removeChild(ta);
+                fallbackCopy(text, successMsg);
             }
+        }
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast(successMsg || 'Copied!'); }
+            catch (e) { showToast('Copy failed'); }
+            document.body.removeChild(ta);
         }
         function getLangText(key) {
             const lang = currentLang || 'en';
             return LANG[lang] && LANG[lang][key] ? LANG[lang][key] : LANG['en'][key] || key;
         }
-        // ============================================================
-        // 一键回顶功能
-        // ============================================================
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        const backTopBtn = document.getElementById('backTop');
-        if (backTopBtn) {
-            window.addEventListener('scroll', function() {
-                if (window.scrollY > 300) {
-                    backTopBtn.classList.add('show');
-                } else {
-                    backTopBtn.classList.remove('show');
-                }
-            });
-        }
-        // ============================================================
-        // DOM 引用
-        // ============================================================
+
+        // ========== DOM References ==========
         const container = document.getElementById('productContainer');
         const emptyState = document.getElementById('emptyState');
         const resultCount = document.getElementById('resultCount');
@@ -2169,16 +1880,8 @@
         const pageInfo = document.getElementById('pageInfo');
         const batchBar = document.getElementById('batchBar');
         const batchCount = document.getElementById('batchCount');
-        // ============================================================
-        // 辅助函数
-        // ============================================================
-        function getDisplayModel(item) {
-            if (item.type === 'C') return item.id;
-            return item.id;
-        }
-        // ============================================================
-        // 核心渲染
-        // ============================================================
+
+        // ========== Core Render Logic ==========
         function getFilteredProducts() {
             let list = PRODUCTS;
             if (currentFilter !== 'all') list = list.filter(p => p.type === currentFilter);
@@ -2190,11 +1893,204 @@
                     p.desc.toLowerCase().includes(kw)
                 );
             }
-            const min = parseFloat(priceMin),
-                max = parseFloat(priceMax);
+            const min = parseFloat(priceMin), max = parseFloat(priceMax);
             if (!isNaN(min) && min >= 0) list = list.filter(p => parseFloat(p.price.replace('$', '')) >= min);
             if (!isNaN(max) && max >= 0) list = list.filter(p => parseFloat(p.price.replace('$', '')) <= max);
             if (filterMoq) {
                 const mv = parseInt(filterMoq);
                 list = list.filter(p => {
-                    const m = p.desc.match(/MOQ:\s
+                    const m = p.desc.match(/MOQ:\s*(\d+)/);
+                    return m && parseInt(m[1]) >= mv;
+                });
+            }
+            if (sortBy === 'price-asc') list.sort((a, b) => parseFloat(a.price.replace('$', '')) - parseFloat(b.price.replace('$', '')));
+            else if (sortBy === 'price-desc') list.sort((a, b) => parseFloat(b.price.replace('$', '')) - parseFloat(a.price.replace('$', '')));
+            else if (sortBy === 'model') list.sort((a, b) => a.id.localeCompare(b.id));
+            return list;
+        }
+
+        function renderProducts() {
+            const list = getFilteredProducts();
+            const total = list.length;
+            const totalPages = Math.ceil(total / CONFIG.PER_PAGE) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const sorted = list.slice().sort((a, b) => {
+                const o = { 'A': 0, 'B': 1, 'C': 2 };
+                return (o[a.type] || 3) - (o[b.type] || 3);
+            });
+
+            const start = (currentPage - 1) * CONFIG.PER_PAGE;
+            const pageItems = sorted.slice(start, start + CONFIG.PER_PAGE);
+
+            container.querySelectorAll('.product-card').forEach(el => el.remove());
+            emptyState.classList.remove('show');
+
+            if (pageItems.length === 0) {
+                emptyState.classList.add('show');
+                resultCount.textContent = '0 ' + getLangText('products');
+                updatePagination(total, totalPages);
+                updateBatchBar();
+                updateBreadcrumb();
+                return;
+            }
+
+            let html = '';
+            pageItems.forEach(item => {
+                const isFav = favorites.includes(item.id);
+                const checked = batchSelected.has(item.id) ? 'checked' : '';
+                const imgSrc = item.img || '';
+                const hasImg = imgSrc && imgSrc.length > 0;
+                html += `
+                    <div class="product-card" data-id="${item.id}">
+                        <div class="img-box">
+                            ${hasImg ? `<img class="product-img" src="${imgSrc}" alt="${item.id}" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.img-placeholder').style.display='flex'">` : ''}
+                            <div class="img-placeholder" style="display:${hasImg ? 'none' : 'flex'};">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 4"/>
+                                    <path d="M9 15l3-3 3 3"/>
+                                    <path d="M12 12v6"/>
+                                </svg>
+                                <span>Image pending</span>
+                            </div>
+                            <span class="model-tag">${item.id}</span>
+                            <button class="favorite-btn ${isFav?'active':''}" onclick="toggleFav('${item.id}')" title="${isFav?'Remove':'Add'}">${isFav?'♥':'♡'}</button>
+                            <input type="checkbox" class="product-check" onchange="toggleBatch('${item.id}')" ${checked} />
+                        </div>
+                        <div class="product-info">
+                            <div class="product-model">${item.id}</div>
+                            <div class="product-price">${item.price}</div>
+                            <div class="card-actions">
+                                <button class="order-btn" onclick="openProductModal('${item.id}')">${getLangText('viewDetails')}</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.insertAdjacentHTML('afterbegin', html);
+            resultCount.textContent = total + ' ' + getLangText('products');
+            updatePagination(total, totalPages);
+            updateBatchBar();
+            updateBreadcrumb();
+        }
+
+        function updatePagination(total, totalPages) {
+            pagePrev.disabled = currentPage <= 1;
+            pageNext.disabled = currentPage >= totalPages;
+            pageInfo.textContent = getLangText('page') + ' ' + currentPage + ' / ' + totalPages;
+
+            let btnHtml = '';
+            const maxShow = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxShow / 2));
+            let endPage = Math.min(totalPages, startPage + maxShow - 1);
+            if (endPage - startPage < maxShow - 1) startPage = Math.max(1, endPage - maxShow + 1);
+
+            if (startPage > 1) {
+                btnHtml += `<button onclick="goPage(1)">1</button>`;
+                if (startPage > 2) btnHtml += `<span>…</span>`;
+            }
+            for (let i = startPage; i <= endPage; i++) {
+                btnHtml += `<button class="${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+            }
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) btnHtml += `<span>…</span>`;
+                btnHtml += `<button onclick="goPage(${totalPages})">${totalPages}</button>`;
+            }
+            pageNumbers.innerHTML = btnHtml;
+        }
+
+        function goPage(page) {
+            const list = getFilteredProducts();
+            const totalPages = Math.ceil(list.length / CONFIG.PER_PAGE) || 1;
+            if (page < 1) page = 1;
+            if (page > totalPages) page = totalPages;
+            currentPage = page;
+            renderProducts();
+            document.getElementById('productContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateBreadcrumb() {
+            const map = { 'all': 'breadAll', 'A': 'breadA', 'B': 'breadB', 'C': 'breadC' };
+            breadcrumbLabel.textContent = getLangText(map[currentFilter] || 'breadAll');
+        }
+
+        // ========== Batch Selection ==========
+        function toggleBatch(id) {
+            if (batchSelected.has(id)) batchSelected.delete(id);
+            else batchSelected.add(id);
+            updateBatchBar();
+            document.querySelectorAll('.product-check').forEach(cb => {
+                const pid = cb.closest('.product-card')?.dataset.id;
+                if (pid) cb.checked = batchSelected.has(pid);
+            });
+        }
+        function updateBatchBar() {
+            const count = batchSelected.size;
+            batchCount.textContent = count;
+            if (count > 0) batchBar.classList.add('show');
+            else batchBar.classList.remove('show');
+        }
+        function batchCopy() {
+            if (batchSelected.size === 0) { showToast('No products selected'); return; }
+            const list = PRODUCTS.filter(p => batchSelected.has(p.id));
+            const groups = { A: [], B: [], C: [] };
+            list.forEach(p => groups[p.type].push(p.id));
+            let text = '【A LED Mirror】\n' + groups.A.join('\n') + '\n\n';
+            text += '【B Smart Cabinet】\n' + groups.B.join('\n') + '\n\n';
+            text += '【C PVC Cabinet】\n' + groups.C.join('\n');
+            copyToClipboard(text, 'Batch models copied!');
+        }
+        function batchWhatsApp() {
+            if (batchSelected.size === 0) { showToast('No products selected'); return; }
+            const list = PRODUCTS.filter(p => batchSelected.has(p.id));
+            const groups = { A: [], B: [], C: [] };
+            list.forEach(p => groups[p.type].push(p.id + ' ' + p.price));
+            let msg = getLangText('whatsappBatch') + '\n\n';
+            if (groups.A.length) msg += '【A LED Mirror】\n' + groups.A.join('\n') + '\n\n';
+            if (groups.B.length) msg += '【B Smart Cabinet】\n' + groups.B.join('\n') + '\n\n';
+            if (groups.C.length) msg += '【C PVC Cabinet】\n' + groups.C.join('\n') + '\n\n';
+            msg += 'Please provide your quantity and destination.';
+            window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+        }
+        function batchClear() {
+            batchSelected.clear();
+            document.querySelectorAll('.product-check').forEach(cb => cb.checked = false);
+            updateBatchBar();
+        }
+
+        // ========== Favorites ==========
+        function toggleFav(id) {
+            const idx = favorites.indexOf(id);
+            if (idx > -1) favorites.splice(idx, 1);
+            else favorites.push(id);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            document.querySelectorAll('.product-card').forEach(card => {
+                const pid = card.dataset.id;
+                if (pid === id) {
+                    const btn = card.querySelector('.favorite-btn');
+                    if (btn) {
+                        const isFav = favorites.includes(id);
+                        btn.classList.toggle('active', isFav);
+                        btn.textContent = isFav ? '♥' : '♡';
+                        btn.title = isFav ? 'Remove' : 'Add';
+                    }
+                }
+            });
+            if (document.getElementById('favModal').classList.contains('show')) renderFavModal();
+        }
+        function renderFavModal() {
+            const list = document.getElementById('favList');
+            if (favorites.length === 0) { list.innerHTML = '<p>' + getLangText('noFav') + '</p>'; return; }
+            let html = '';
+            favorites.forEach(id => {
+                const p = PRODUCTS.find(p => p.id === id);
+                if (!p) return;
+                html += `<div class="fav-item"><span>${p.id} - ${p.name}</span><button class="fav-remove" onclick="removeFav('${id}')">×</button></div>`;
+            });
+            list.innerHTML = html;
+        }
+        function removeFav(id) {
+            const idx = favorites.indexOf(id);
+            if (idx > -1) favorites.splice(idx, 1);
+            localStorage.setItem('favorites', JSON.stringify(favorites
