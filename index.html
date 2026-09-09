@@ -44,25 +44,25 @@
     <style>
         /* ========== Global Reset & Variables ========== */
         :root {
-            --primary: #91284b;
-            --primary-dark: #781f3e;
-            --primary-light: #b03860;
-            --bg-soft: #ffe8ec;
-            --border-soft: #f8c8d2;
-            --border-input: #f0a8b8;
-            --text-dark: #333;
-            --text-muted: #66394a;
-            --text-placeholder: #bb7989;
-            --price-color: #c42e5a;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --bg-soft: #f8fafc;
+            --border-soft: #e2e8f0;
+            --border-input: #cbd5e1;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --text-placeholder: #94a3b8;
+            --price-color: #2563eb;
             --white: #ffffff;
             --whatsapp: #25D366;
             --whatsapp-dark: #20bd5a;
-            --shadow-sm: 0 4px 18px rgba(145, 40, 75, 0.08);
-            --shadow-hover: 0 12px 32px rgba(145, 40, 75, 0.15);
-            --radius-card: 16px;
-            --radius-btn: 30px;
-            --radius-modal: 18px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.1);
+            --radius-card: 12px;
+            --radius-btn: 24px;
+            --radius-modal: 16px;
+            --transition: all 0.25s ease;
             --font-body: 'Roboto', Arial, Helvetica, sans-serif;
             --bg-body: var(--bg-soft);
             --bg-card: var(--white);
@@ -71,19 +71,19 @@
             --shadow-card: var(--shadow-sm);
         }
         [data-theme="dark"] {
-            --bg-soft: #1a1a2e;
-            --bg-body: #12121e;
-            --bg-card: #1e1e32;
-            --border-soft: #3a3a5a;
-            --border-input: #4a4a6a;
-            --text-dark: #e8e8f0;
-            --text-muted: #b0aac8;
-            --text-placeholder: #88809a;
-            --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.4);
-            --shadow-hover: 0 12px 32px rgba(145, 40, 75, 0.25);
-            --border-color: #3a3a5a;
-            --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.4);
-            --white: #1e1e32;
+            --bg-soft: #0f172a;
+            --bg-body: #020617;
+            --bg-card: #1e293b;
+            --border-soft: #334155;
+            --border-input: #475569;
+            --text-dark: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-placeholder: #64748b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
+            --border-color: #334155;
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --white: #1e293b;
         }
         * {
             margin: 0;
@@ -117,7 +117,6 @@
             display: block;
             max-width: 100%;
         }
-
         /* ========== Header ========== */
         header {
             text-align: center;
@@ -127,12 +126,12 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background-color: rgba(255, 232, 236, 0.95);
+            background-color: rgba(248, 250, 252, 0.95);
             backdrop-filter: blur(8px);
             transition: all 0.3s ease;
         }
         [data-theme="dark"] header {
-            background-color: rgba(18, 18, 30, 0.95);
+            background-color: rgba(2, 6, 23, 0.95);
         }
         header.scrolled {
             padding: 8px 0 6px;
@@ -223,7 +222,6 @@
             margin: 0 4px;
             color: var(--border-input);
         }
-
         /* ========== Search & Filter ========== */
         .search-wrap {
             display: flex;
@@ -249,7 +247,7 @@
         #searchInput:focus {
             outline: none;
             border-color: var(--primary-light);
-            box-shadow: 0 0 0 4px rgba(214, 80, 118, 0.12);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
         }
         .result-count {
             font-size: 13px;
@@ -373,12 +371,11 @@
             transform: translateY(-1px);
             box-shadow: var(--shadow-sm);
         }
-
         /* ========== Product Grid ========== */
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
             justify-items: center;
             min-height: 400px;
             position: relative;
@@ -399,7 +396,6 @@
             display: block;
             margin-bottom: 10px;
         }
-
         /* ========== Product Card ========== */
         .product-card {
             background: var(--bg-card);
@@ -408,7 +404,6 @@
             box-shadow: var(--shadow-card);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             width: 100%;
-            max-width: 300px;
             display: flex;
             flex-direction: column;
             position: relative;
@@ -420,7 +415,7 @@
         }
         .product-card .img-box {
             overflow: hidden;
-            height: 200px;
+            height: 140px;
             background: var(--bg-soft);
             display: flex;
             align-items: center;
@@ -505,7 +500,7 @@
             border-radius: 4px;
         }
         .product-card .product-info {
-            padding: 14px 16px 16px;
+            padding: 10px 12px 12px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -513,16 +508,16 @@
             text-align: center;
         }
         .product-card .product-model {
-            font-size: 18px;
+            font-size: 14px;
             font-weight: 700;
             color: var(--primary-dark);
             margin-bottom: 4px;
         }
         .product-card .product-price {
-            font-size: 18px;
+            font-size: 15px;
             color: var(--price-color);
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .product-card .card-actions {
             display: flex;
@@ -531,12 +526,12 @@
         }
         .product-card .order-btn {
             flex: 1;
-            padding: 8px;
+            padding: 6px;
             background: var(--primary);
             color: #fff;
             border: none;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 500;
             cursor: pointer;
             transition: var(--transition);
@@ -545,7 +540,6 @@
             background: var(--primary-light);
             transform: translateY(-1px);
         }
-
         /* ========== Pagination ========== */
         .pagination-wrap {
             display: flex;
@@ -585,7 +579,6 @@
             color: var(--text-muted);
             padding: 0 8px;
         }
-
         /* ========== Batch Bar ========== */
         .batch-bar {
             position: fixed;
@@ -645,7 +638,6 @@
         .batch-bar .batch-clear:hover {
             background: var(--bg-soft);
         }
-
         /* ========== Modal ========== */
         .modal-mask {
             display: none;
@@ -748,7 +740,6 @@
             font-size: 12px;
             color: var(--primary-dark);
         }
-
         /* ========== OEM ========== */
         .oem-list {
             margin-bottom: 16px;
@@ -790,7 +781,6 @@
             color: var(--primary-dark);
             margin-bottom: 2px;
         }
-
         /* ========== Inquiry Form ========== */
         .inquiry-form label {
             display: block;
@@ -817,7 +807,7 @@
         .inquiry-form select:focus {
             outline: none;
             border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(214, 80, 118, 0.1);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
         .inquiry-form textarea {
             min-height: 70px;
@@ -828,7 +818,6 @@
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
-
         /* ========== Favorites ========== */
         .fav-list {
             max-height: 240px;
@@ -878,7 +867,6 @@
         .fav-actions .fav-close:hover {
             background: var(--border-soft);
         }
-
         /* ========== Catalog Table ========== */
         .catalog-table-wrap {
             max-height: 380px;
@@ -946,7 +934,6 @@
         .catalog-actions .catalog-close:hover {
             background: var(--border-soft);
         }
-
         /* ========== FAQ ========== */
         .faq-section {
             margin: 30px 0 20px;
@@ -989,7 +976,6 @@
         .faq-item .faq-a.open {
             display: block;
         }
-
         /* ========== Footer ========== */
         footer {
             margin-top: 40px;
@@ -1024,7 +1010,7 @@
         }
         .footer-grid .footer-col .social-icons a {
             color: var(--primary);
-            font-size: 20px;
+            font-size: 16px;
             text-decoration: none;
             transition: var(--transition);
         }
@@ -1047,7 +1033,6 @@
             border-top: 1px solid var(--border-color);
             font-size: 12px;
         }
-
         /* ========== Toast ========== */
         .copy-toast {
             position: fixed;
@@ -1067,7 +1052,6 @@
         .copy-toast.show {
             opacity: 1;
         }
-
         /* ========== 一键回顶按钮 ========== */
         .back-top {
             position: fixed;
@@ -1076,12 +1060,12 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: #91284b;
+            background: #2563eb;
             color: #fff;
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 700;
             border: none;
-            box-shadow: 0 4px 16px rgba(145, 40, 75, 0.4);
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
             cursor: pointer;
             z-index: 999;
             display: flex;
@@ -1098,7 +1082,7 @@
             transform: translateY(0);
         }
         .back-top:hover {
-            background: #b03860;
+            background: #3b82f6;
             transform: translateY(-3px);
         }
         /* 暗色模式适配 */
@@ -1106,14 +1090,13 @@
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
         }
         [data-theme="dark"] .back-top:hover {
-            background: #b03860;
+            background: #3b82f6;
         }
-
         /* ========== Responsive ========== */
-        @media (max-width: 1024px) and (min-width: 768px) {
+        @media (max-width: 1200px) and (min-width: 900px) {
             .product-grid {
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-                gap: 20px;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
             }
             header h1 {
                 font-size: 22px;
@@ -1126,7 +1109,19 @@
                 font-size: 13px;
             }
         }
-        @media (max-width: 767px) {
+        @media (max-width: 899px) and (min-width: 600px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+            }
+            header h1 {
+                font-size: 20px;
+            }
+            .product-card .img-box {
+                height: 130px;
+            }
+        }
+        @media (max-width: 599px) {
             body {
                 padding: 0 10px 16px;
             }
@@ -1201,10 +1196,10 @@
                 height: 140px;
             }
             .product-card .product-model {
-                font-size: 15px;
+                font-size: 14px;
             }
             .product-card .product-price {
-                font-size: 16px;
+                font-size: 15px;
             }
             .product-card .order-btn {
                 font-size: 12px;
@@ -1240,7 +1235,7 @@
                 right: 16px;
                 width: 42px;
                 height: 42px;
-                font-size: 20px;
+                font-size: 18px;
             }
             .footer-grid {
                 grid-template-columns: 1fr;
@@ -1270,7 +1265,7 @@
                 padding: 0 6px;
             }
         }
-        @media (max-width: 480px) {
+        @media (max-width: 400px) {
             .product-grid {
                 grid-template-columns: 1fr;
             }
@@ -1287,7 +1282,6 @@
                 font-size: 14px;
             }
         }
-
         /* ========== Helpers ========== */
         a:focus-visible,
         button:focus-visible,
@@ -1308,22 +1302,22 @@
             border-color: var(--primary);
         }
         [data-theme="dark"] .filter-tab:hover {
-            background: #2a2a44;
+            background: #1e293b;
         }
         [data-theme="dark"] .batch-bar {
             border-top-color: var(--primary-light);
         }
         [data-theme="dark"] .modal-box .close-modal:hover {
-            background: #2a2a44;
+            background: #1e293b;
         }
         [data-theme="dark"] .product-card .favorite-btn {
-            background: rgba(30, 30, 50, 0.9);
+            background: rgba(30, 41, 59, 0.9);
         }
         [data-theme="dark"] .product-card .favorite-btn:hover {
-            background: #2a2a44;
+            background: #1e293b;
         }
         [data-theme="dark"] .product-card .product-check {
-            background: rgba(30, 30, 50, 0.85);
+            background: rgba(30, 41, 59, 0.85);
         }
         [data-theme="dark"] .copy-toast {
             background: rgba(0, 0, 0, 0.85);
@@ -1339,15 +1333,14 @@
             border-color: var(--primary);
         }
         [data-theme="dark"] .pagination-wrap button:hover:not(:disabled) {
-            background: #2a2a44;
+            background: #1e293b;
         }
         [data-theme="dark"] .catalog-table th {
-            background: #2a2a44;
+            background: #1e293b;
         }
     </style>
 </head>
 <body>
-
     <header id="siteHeader">
         <div class="header-top">
             <h1>Esra LED Sanitary Mirror Factory</h1>
@@ -1360,7 +1353,7 @@
             </div>
         </div>
         <div class="breadcrumb" id="breadcrumb">
-            <span>🏠</span> <span class="sep">/</span> <span id="breadcrumbLabel">All Products</span>
+            <span>Home</span> <span class="sep">/</span> <span id="breadcrumbLabel">All Products</span>
         </div>
         <div class="search-wrap">
             <input type="text" id="searchInput" placeholder="Search model / size / material..." />
@@ -1373,20 +1366,19 @@
             <span class="filter-tab" data-filter="C">PVC Bathroom Cabinet</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px;">
-            <span class="oem-btn" onclick="openOEMModal()">🎨 OEM & ODM</span>
-            <span class="oem-btn" onclick="openCatalogModal()">📄 Catalog</span>
+            <span class="oem-btn" onclick="openOEMModal()">OEM & ODM</span>
+            <span class="oem-btn" onclick="openCatalogModal()">Catalog</span>
         </div>
     </header>
-
     <div class="advanced-filter no-print" id="advancedFilter">
         <div class="filter-group">
-            <label data-lang-key="filterPrice">💰 Price:</label>
+            <label data-lang-key="filterPrice">Price:</label>
             <input type="number" id="priceMin" placeholder="Min" min="0" step="0.01" />
             <span style="color:var(--text-muted);">—</span>
             <input type="number" id="priceMax" placeholder="Max" min="0" step="0.01" />
         </div>
         <div class="filter-group">
-            <label data-lang-key="filterMoq">📦 MOQ:</label>
+            <label data-lang-key="filterMoq">MOQ:</label>
             <select id="filterMoq">
                 <option value="">All</option>
                 <option value="50">≥ 50</option>
@@ -1410,28 +1402,24 @@
             <button class="reset-filter" onclick="resetAdvancedFilter()" data-lang-key="reset">Reset</button>
         </div>
     </div>
-
     <div class="product-grid" id="productContainer">
         <div class="empty-state" id="emptyState">
             <span>🔍</span>
             <span data-lang-key="noResult">No products found. Try a different keyword.</span>
         </div>
     </div>
-
     <div class="pagination-wrap no-print" id="paginationWrap">
         <button id="pagePrev" disabled>‹</button>
         <div id="pageNumbers"></div>
         <button id="pageNext" disabled>›</button>
         <span class="page-info" id="pageInfo">Page 1 / 1</span>
     </div>
-
     <div class="batch-bar no-print" id="batchBar">
-        <span class="batch-info">✔ Selected <strong id="batchCount">0</strong> <span data-lang-key="products">products</span></span>
-        <button class="batch-copy" onclick="batchCopy()" data-lang-key="batchCopy">📋 Copy Models</button>
-        <button class="batch-whatsapp" onclick="batchWhatsApp()" data-lang-key="batchInquiry">💬 Batch Inquiry</button>
-        <button class="batch-clear" onclick="batchClear()" data-lang-key="clear">✕ Clear</button>
+        <span class="batch-info">Selected <strong id="batchCount">0</strong> <span data-lang-key="products">products</span></span>
+        <button class="batch-copy" onclick="batchCopy()" data-lang-key="batchCopy">Copy Models</button>
+        <button class="batch-whatsapp" onclick="batchWhatsApp()" data-lang-key="batchInquiry">Batch Inquiry</button>
+        <button class="batch-clear" onclick="batchClear()" data-lang-key="clear">Clear</button>
     </div>
-
     <!-- Modal: Product Details -->
     <div class="modal-mask" id="productModal">
         <div class="modal-box">
@@ -1445,10 +1433,9 @@
                 <img id="modalImg" src="" alt="Product Image" />
             </div>
             <div class="modal-text" id="modalContent"></div>
-            <button class="whatsapp-btn" onclick="contactWhatsApp()" data-lang-key="inquire">💬 Inquire via WhatsApp</button>
+            <button class="whatsapp-btn" onclick="contactWhatsApp()" data-lang-key="inquire">Inquire via WhatsApp</button>
         </div>
     </div>
-
     <!-- Modal: OEM -->
     <div class="modal-mask" id="oemModal">
         <div class="modal-box">
@@ -1456,35 +1443,35 @@
             <h2 class="modal-title" data-lang-key="oemTitle">OEM & ODM Custom Service</h2>
             <div class="oem-list">
                 <div class="oem-item">
-                    <div class="oem-icon">📐</div>
+                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemSize">Custom Size & Shape</h4>
                         <p data-lang-key="oemSizeDesc">Round, square, rectangle, irregular shapes, any size 30–200cm</p>
                     </div>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-icon">🏷️</div>
+                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemLogo">Custom Logo Printing</h4>
                         <p data-lang-key="oemLogoDesc">Silk screen, laser engraving, sticker logo</p>
                     </div>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-icon">💡</div>
+                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemLight">Custom Light Options</h4>
                         <p data-lang-key="oemLightDesc">Warm/cool white, dimmable, 3000K–6500K</p>
                     </div>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-icon">⚙️</div>
+                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemFunc">Custom Functions</h4>
                         <p data-lang-key="oemFuncDesc">Anti-fog, Bluetooth, touch switch, time display, magnifier</p>
                     </div>
                 </div>
                 <div class="oem-item">
-                    <div class="oem-icon">📦</div>
+                    <div class="oem-icon"></div>
                     <div class="oem-content">
                         <h4 data-lang-key="oemPack">Custom Packaging</h4>
                         <p data-lang-key="oemPackDesc">Brown/color/gift box, foam protection, export carton</p>
@@ -1492,20 +1479,19 @@
                 </div>
             </div>
             <div class="oem-info">
-                <p data-lang-key="oemInfo1">📏 MOQ for Custom: 100pcs</p>
-                <p data-lang-key="oemInfo2">⏱️ Sample Lead Time: 7–10 Days</p>
-                <p data-lang-key="oemInfo3">🏭 Bulk Production: 25–30 Days</p>
-                <p data-lang-key="oemInfo4">🚢 Shipping: Sea / air / express, DDP available</p>
+                <p data-lang-key="oemInfo1">MOQ for Custom: 100pcs</p>
+                <p data-lang-key="oemInfo2">Sample Lead Time: 7–10 Days</p>
+                <p data-lang-key="oemInfo3">Bulk Production: 25–30 Days</p>
+                <p data-lang-key="oemInfo4">Shipping: Sea / air / express, DDP available</p>
             </div>
-            <button class="whatsapp-btn" onclick="contactWhatsAppOEM()" data-lang-key="getQuote">💬 Get Custom Quote</button>
+            <button class="whatsapp-btn" onclick="contactWhatsAppOEM()" data-lang-key="getQuote">Get Custom Quote</button>
         </div>
     </div>
-
     <!-- Modal: Inquiry -->
     <div class="modal-mask" id="inquiryModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeInquiryModal()">×</button>
-            <h2 class="modal-title" data-lang-key="inquiry">📩 Online Inquiry</h2>
+            <h2 class="modal-title" data-lang-key="inquiry">Online Inquiry</h2>
             <form class="inquiry-form" id="inquiryForm" onsubmit="submitInquiry(event)">
                 <div class="form-row">
                     <div>
@@ -1531,39 +1517,36 @@
                 <input type="text" id="inqSize" placeholder="e.g. 80×100cm, round, with logo" />
                 <label data-lang-key="message">Additional Message</label>
                 <textarea id="inqMessage" placeholder="Tell us more about your project..."></textarea>
-                <button type="submit" class="whatsapp-btn" style="background:var(--primary);" data-lang-key="send">🚀 Send Inquiry via WhatsApp</button>
+                <button type="submit" class="whatsapp-btn" style="background:var(--primary);" data-lang-key="send">Send Inquiry via WhatsApp</button>
             </form>
         </div>
     </div>
-
     <!-- Modal: Favorites -->
     <div class="modal-mask" id="favModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeFavModal()">×</button>
-            <h2 class="modal-title" data-lang-key="favorites">❤️ My Favorites</h2>
+            <h2 class="modal-title" data-lang-key="favorites">My Favorites</h2>
             <div class="fav-list" id="favList"></div>
             <div class="fav-actions">
-                <button class="fav-clear" onclick="clearAllFavorites()" data-lang-key="clearAll">🗑️ Clear All</button>
+                <button class="fav-clear" onclick="clearAllFavorites()" data-lang-key="clearAll">Clear All</button>
                 <button class="fav-close" onclick="closeFavModal()" data-lang-key="close">Close</button>
             </div>
         </div>
     </div>
-
     <!-- Modal: Catalog -->
     <div class="modal-mask" id="catalogModal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeCatalogModal()">×</button>
-            <h2 class="modal-title" data-lang-key="catalog">📄 Product Catalog</h2>
+            <h2 class="modal-title" data-lang-key="catalog">Product Catalog</h2>
             <div class="catalog-table-wrap" id="catalogContentWrap">
                 <!-- 由 JS 动态生成表格 -->
             </div>
             <div class="catalog-actions">
-                <button class="catalog-copy" onclick="copyCatalog()" data-lang-key="copyAll">📋 Copy All</button>
+                <button class="catalog-copy" onclick="copyCatalog()" data-lang-key="copyAll">Copy All</button>
                 <button class="catalog-close" onclick="closeCatalogModal()" data-lang-key="close">Close</button>
             </div>
         </div>
     </div>
-
     <!-- Footer -->
     <footer>
         <div class="footer-grid">
@@ -1579,9 +1562,9 @@
             <div class="footer-col">
                 <h4 data-lang-key="factory">Factory Info</h4>
                 <ul>
-                    <li>📍 Guali Qianxing Village, Xiaoshan, Hangzhou, Zhejiang, China</li>
-                    <li>⏰ Mon-Sat 8:30–18:00 (UTC+8)</li>
-                    <li>🏭 10+ Years Experience</li>
+                    <li>Guali Qianxing Village, Xiaoshan, Hangzhou, Zhejiang, China</li>
+                    <li>Mon-Sat 8:30–18:00 (UTC+8)</li>
+                    <li>10+ Years Experience</li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -1595,22 +1578,20 @@
             <div class="footer-col">
                 <h4 data-lang-key="follow">Follow Us</h4>
                 <div class="social-icons">
-                    <a href="#" target="_blank" title="Facebook">📘</a>
-                    <a href="#" target="_blank" title="Instagram">📸</a>
-                    <a href="#" target="_blank" title="LinkedIn">🔗</a>
-                    <a href="#" target="_blank" title="YouTube">▶️</a>
+                    <a href="#" target="_blank" title="Facebook">FB</a>
+                    <a href="#" target="_blank" title="Instagram">IG</a>
+                    <a href="#" target="_blank" title="LinkedIn">IN</a>
+                    <a href="#" target="_blank" title="YouTube">YT</a>
                 </div>
                 <div style="margin-top:8px;font-size:12px;">
-                    <span class="copy-text" onclick="copySitemap()">📂 Copy Sitemap</span>
+                    <span class="copy-text" onclick="copySitemap()">Copy Sitemap</span>
                 </div>
             </div>
         </div>
         <div class="copyright" data-lang-key="copyright">© 2026 Esra LED Sanitary Mirror Factory. All Rights Reserved.</div>
     </footer>
-
     <button class="back-top" id="backTop" onclick="scrollToTop()" title="回到顶部">↑</button>
     <div class="copy-toast" id="copyToast">Copied!</div>
-
     <script>
         // ============================================================
         // 全局配置 & 状态
@@ -1627,7 +1608,6 @@
         let currentLang = localStorage.getItem('yl_lang') || 'en';
         let darkMode = localStorage.getItem('yl_dark') === 'true';
         let batchSelected = new Set();
-
         // ============================================================
         // C系列尺寸映射（单位：毫米，从PDF提取）
         // ============================================================
@@ -1668,12 +1648,10 @@
             188: { w: 800, h: 470 },
         };
         Object.assign(cSizeMap, known);
-
         // ============================================================
         // 产品数据 (A29 + B29 + C198)
         // ============================================================
         const PRODUCTS = [];
-
         // ============================================================
         // A系列（29款）- 图片已替换为 GitHub 仓库实际地址
         // ============================================================
@@ -1767,7 +1745,6 @@
                 price: '$42.90', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/fb34a0ad6da6f967a74571ddd2d03b51a21a141d/PHOTO/A/A029.jpg' }
         ];
         aData.forEach(p => { PRODUCTS.push({ id: p.id, type: 'A', name: p.name, desc: p.desc, price: p.price, img: p.img }); });
-
         // ============================================================
         // B系列（29款）- 图片路径已更新为 GitHub 仓库实际地址
         // ============================================================
@@ -1861,7 +1838,6 @@
                 price: '$228.61', img: 'https://raw.githubusercontent.com/esra040510-dev/ledmirror-factory_Esra/6723ea85a162685fdbc3f950f415ba69a2ab76fc/PHOTO/B/B029.jpg' }
         ];
         bData.forEach(p => { PRODUCTS.push({ id: p.id, type: 'B', name: p.name, desc: p.desc, price: p.price, img: p.img }); });
-
         // ============================================================
         // C系列：跳过 i=8（便宜的C008），保留后面单独添加的C008（贵的）
         // 并应用价格调整：>150 降价10%，<50 涨价30%
@@ -1873,7 +1849,6 @@
         cIdMap[196] = 'C007';
         cIdMap[197] = 'C003';
         cIdMap[198] = 'C004';
-
         // 处理 1~195，跳过 i=8（便宜的C008）
         for (let i = 1; i <= 195; i++) {
             if (i === 8) continue;
@@ -1905,7 +1880,6 @@
                 _sizeCm: { w: wCm, h: hCm }
             });
         }
-
         // 新增 C008（贵的，与C005尺寸一致）并应用价格调整
         const c005Size = cSizeMap[5] || { w: 1000, h: 470 };
         const wCmC008 = c005Size.w / 10;
@@ -1926,7 +1900,6 @@
             _num: 8,
             _sizeCm: { w: wCmC008, h: hCmC008 }
         });
-
         // 修正 196~198 的图片路径
         for (let i = 0; i < PRODUCTS.length; i++) {
             const p = PRODUCTS[i];
@@ -1934,7 +1907,6 @@
                 p.img = '/PHOTO/C/PVC1(C001_C100)/' + p.id + '.jpg';
             }
         }
-
         // ============================================================
         // 语言映射 (EN/FR)
         // ============================================================
@@ -1959,32 +1931,32 @@
                 oemFuncDesc: 'Anti-fog, Bluetooth, touch switch, time display, magnifier',
                 oemPack: 'Custom Packaging',
                 oemPackDesc: 'Brown/color/gift box, foam protection, export carton',
-                oemInfo1: '📏 MOQ for Custom: 100pcs',
-                oemInfo2: '⏱️ Sample Lead Time: 7–10 Days',
-                oemInfo3: '🏭 Bulk Production: 25–30 Days',
-                oemInfo4: '🚢 Shipping: Sea / air / express, DDP available',
-                getQuote: '💬 Get Custom Quote',
-                inquiry: '📩 Online Inquiry',
+                oemInfo1: 'MOQ for Custom: 100pcs',
+                oemInfo2: 'Sample Lead Time: 7–10 Days',
+                oemInfo3: 'Bulk Production: 25–30 Days',
+                oemInfo4: 'Shipping: Sea / air / express, DDP available',
+                getQuote: 'Get Custom Quote',
+                inquiry: 'Online Inquiry',
                 name: 'Full Name *',
                 company: 'Company',
                 email: 'Email *',
                 qty: 'Quantity (pcs)',
                 sizeReq: 'Size / Custom Requirements',
                 message: 'Additional Message',
-                send: '🚀 Send Inquiry via WhatsApp',
-                favorites: '❤️ My Favorites',
-                clearAll: '🗑️ Clear All',
+                send: 'Send Inquiry via WhatsApp',
+                favorites: 'My Favorites',
+                clearAll: 'Clear All',
                 close: 'Close',
-                catalog: '📄 Product Catalog',
-                copyAll: '📋 Copy All',
+                catalog: 'Product Catalog',
+                copyAll: 'Copy All',
                 noFav: 'No favorites yet.',
                 selected: 'Selected',
                 products: 'products',
-                batchCopy: '📋 Copy Models',
-                batchInquiry: '💬 Batch Inquiry',
-                clear: '✕ Clear',
-                filterPrice: '💰 Price:',
-                filterMoq: '📦 MOQ:',
+                batchCopy: 'Copy Models',
+                batchInquiry: 'Batch Inquiry',
+                clear: 'Clear',
+                filterPrice: 'Price:',
+                filterMoq: 'MOQ:',
                 sort: 'Sort:',
                 apply: 'Apply',
                 reset: 'Reset',
@@ -2037,32 +2009,32 @@
                 oemFuncDesc: 'Antibuée, Bluetooth, interrupteur tactile, affichage heure, miroir grossissant',
                 oemPack: 'Emballage personnalisé',
                 oemPackDesc: 'Carton brun/couleur/boîte cadeau, protection mousse, carton export',
-                oemInfo1: '📏 Quantité minimum pour personnalisation : 100pcs',
-                oemInfo2: "⏱️ Délai d'échantillon : 7–10 jours",
-                oemInfo3: '🏭 Production en série : 25–30 jours',
-                oemInfo4: '🚢 Expédition : mer / air / express, DDP disponible',
-                getQuote: '💬 Obtenir un devis personnalisé',
-                inquiry: '📩 Demande en ligne',
+                oemInfo1: 'Quantité minimum pour personnalisation : 100pcs',
+                oemInfo2: "Délai d'échantillon : 7–10 jours",
+                oemInfo3: 'Production en série : 25–30 jours',
+                oemInfo4: 'Expédition : mer / air / express, DDP disponible',
+                getQuote: 'Obtenir un devis personnalisé',
+                inquiry: 'Demande en ligne',
                 name: 'Nom complet *',
                 company: 'Société',
                 email: 'Email *',
                 qty: 'Quantité (pcs)',
                 sizeReq: 'Taille / Exigences personnalisées',
                 message: 'Message supplémentaire',
-                send: "🚀 Envoyer la demande via WhatsApp",
-                favorites: '❤️ Mes favoris',
-                clearAll: '🗑️ Tout effacer',
+                send: "Envoyer la demande via WhatsApp",
+                favorites: 'Mes favoris',
+                clearAll: 'Tout effacer',
                 close: 'Fermer',
-                catalog: '📄 Catalogue des produits',
-                copyAll: '📋 Tout copier',
+                catalog: 'Catalogue des produits',
+                copyAll: 'Tout copier',
                 noFav: 'Aucun favori pour le moment.',
                 selected: 'Sélectionné(s)',
                 products: 'produits',
-                batchCopy: '📋 Copier les modèles',
-                batchInquiry: '💬 Demande groupée',
-                clear: '✕ Effacer',
-                filterPrice: '💰 Prix :',
-                filterMoq: '📦 Quantité minimum :',
+                batchCopy: 'Copier les modèles',
+                batchInquiry: 'Demande groupée',
+                clear: 'Effacer',
+                filterPrice: 'Prix :',
+                filterMoq: 'Quantité minimum :',
                 sort: 'Trier :',
                 apply: 'Appliquer',
                 reset: 'Réinitialiser',
@@ -2096,7 +2068,6 @@
                 breadC: 'Armoire PVC'
             }
         };
-
         // ============================================================
         // 工具函数
         // ============================================================
@@ -2167,16 +2138,13 @@
             const lang = currentLang || 'en';
             return LANG[lang] && LANG[lang][key] ? LANG[lang][key] : LANG['en'][key] || key;
         }
-
         // ============================================================
         // 一键回顶功能
         // ============================================================
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
         const backTopBtn = document.getElementById('backTop');
-
         if (backTopBtn) {
             window.addEventListener('scroll', function() {
                 if (window.scrollY > 300) {
@@ -2186,7 +2154,6 @@
                 }
             });
         }
-
         // ============================================================
         // DOM 引用
         // ============================================================
@@ -2202,7 +2169,6 @@
         const pageInfo = document.getElementById('pageInfo');
         const batchBar = document.getElementById('batchBar');
         const batchCount = document.getElementById('batchCount');
-
         // ============================================================
         // 辅助函数
         // ============================================================
@@ -2210,7 +2176,6 @@
             if (item.type === 'C') return item.id;
             return item.id;
         }
-
         // ============================================================
         // 核心渲染
         // ============================================================
@@ -2232,612 +2197,4 @@
             if (filterMoq) {
                 const mv = parseInt(filterMoq);
                 list = list.filter(p => {
-                    const m = p.desc.match(/MOQ:\s*(\d+)/);
-                    return m && parseInt(m[1]) >= mv;
-                });
-            }
-            if (sortBy === 'price-asc') list.sort((a, b) => parseFloat(a.price.replace('$', '')) - parseFloat(b.price.replace('$', '')));
-            else if (sortBy === 'price-desc') list.sort((a, b) => parseFloat(b.price.replace('$', '')) - parseFloat(a.price.replace('$', '')));
-            else if (sortBy === 'model') list.sort((a, b) => a.id.localeCompare(b.id));
-            return list;
-        }
-
-        function renderProducts() {
-            const list = getFilteredProducts();
-            const total = list.length;
-            const totalPages = Math.ceil(total / CONFIG.PER_PAGE) || 1;
-            if (currentPage > totalPages) currentPage = totalPages;
-            if (currentPage < 1) currentPage = 1;
-            const sorted = list.slice().sort((a, b) => {
-                const o = { 'A': 0, 'B': 1, 'C': 2 };
-                return (o[a.type] || 3) - (o[b.type] || 3);
-            });
-            const start = (currentPage - 1) * CONFIG.PER_PAGE;
-            const pageItems = sorted.slice(start, start + CONFIG.PER_PAGE);
-            container.querySelectorAll('.product-card').forEach(el => el.remove());
-            emptyState.classList.remove('show');
-            if (pageItems.length === 0) {
-                emptyState.classList.add('show');
-                resultCount.textContent = '0 ' + getLangText('products');
-                updatePagination(total, totalPages);
-                updateBatchBar();
-                updateBreadcrumb();
-                return;
-            }
-            let html = '';
-            pageItems.forEach(item => {
-                const isFav = favorites.includes(item.id);
-                const checked = batchSelected.has(item.id) ? 'checked' : '';
-                const imgSrc = item.img || '';
-                const hasImg = imgSrc && imgSrc.length > 0;
-                const displayModel = getDisplayModel(item);
-                html += `
-                        <div class="product-card" data-id="${item.id}">
-                            <div class="img-box">
-                                ${hasImg ? `<img class="product-img" src="${imgSrc}" alt="${item.id}" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.img-placeholder').style.display='flex'">` : ''}
-                                <div class="img-placeholder" style="display:${hasImg ? 'none' : 'flex'};">
-                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 4"/>
-                                        <path d="M9 15l3-3 3 3"/>
-                                        <path d="M12 12v6"/>
-                                    </svg>
-                                    <span>Image pending</span>
-                                </div>
-                                <span class="model-tag">${displayModel}</span>
-                                <button class="favorite-btn ${isFav?'active':''}" onclick="toggleFav('${item.id}')" title="${isFav?'Remove':'Add'}">${isFav?'♥':'♡'}</button>
-                                <input type="checkbox" class="product-check" onchange="toggleBatch('${item.id}')" ${checked} />
-                            </div>
-                            <div class="product-info">
-                                <div class="product-model">${displayModel}</div>
-                                <div class="product-price">${item.price}</div>
-                                <div class="card-actions">
-                                    <button class="order-btn" onclick="openProductModal('${item.id}')">${getLangText('viewDetails')}</button>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-            });
-            container.insertAdjacentHTML('afterbegin', html);
-            resultCount.textContent = total + ' ' + getLangText('products');
-            updatePagination(total, totalPages);
-            updateBatchBar();
-            updateBreadcrumb();
-        }
-
-        function updatePagination(total, totalPages) {
-            pagePrev.disabled = currentPage <= 1;
-            pageNext.disabled = currentPage >= totalPages;
-            pageInfo.textContent = getLangText('page') + ' ' + currentPage + ' / ' + totalPages;
-            let btnHtml = '';
-            const maxShow = 5;
-            let startPage = Math.max(1, currentPage - Math.floor(maxShow / 2));
-            let endPage = Math.min(totalPages, startPage + maxShow - 1);
-            if (endPage - startPage < maxShow - 1) startPage = Math.max(1, endPage - maxShow + 1);
-            if (startPage > 1) {
-                btnHtml += `<button onclick="goPage(1)">1</button>`;
-                if (startPage > 2) btnHtml += `<span>…</span>`;
-            }
-            for (let i = startPage; i <= endPage; i++) {
-                btnHtml += `<button class="${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
-            }
-            if (endPage < totalPages) {
-                if (endPage < totalPages - 1) btnHtml += `<span>…</span>`;
-                btnHtml += `<button onclick="goPage(${totalPages})">${totalPages}</button>`;
-            }
-            pageNumbers.innerHTML = btnHtml;
-        }
-
-        function goPage(page) {
-            const list = getFilteredProducts();
-            const totalPages = Math.ceil(list.length / CONFIG.PER_PAGE) || 1;
-            if (page < 1) page = 1;
-            if (page > totalPages) page = totalPages;
-            currentPage = page;
-            renderProducts();
-            document.getElementById('productContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        function updateBreadcrumb() {
-            const map = { 'all': 'breadAll', 'A': 'breadA', 'B': 'breadB', 'C': 'breadC' };
-            breadcrumbLabel.textContent = getLangText(map[currentFilter] || 'breadAll');
-        }
-
-        // ============================================================
-        // 批量选择
-        // ============================================================
-        function toggleBatch(id) {
-            if (batchSelected.has(id)) batchSelected.delete(id);
-            else batchSelected.add(id);
-            updateBatchBar();
-            document.querySelectorAll('.product-check').forEach(cb => {
-                const pid = cb.closest('.product-card')?.dataset.id;
-                if (pid) cb.checked = batchSelected.has(pid);
-            });
-        }
-        function updateBatchBar() {
-            const count = batchSelected.size;
-            batchCount.textContent = count;
-            if (count > 0) batchBar.classList.add('show');
-            else batchBar.classList.remove('show');
-        }
-        function batchCopy() {
-            if (batchSelected.size === 0) { showToast('No products selected'); return; }
-            const list = PRODUCTS.filter(p => batchSelected.has(p.id));
-            const groups = { A: [], B: [], C: [] };
-            list.forEach(p => groups[p.type].push(p.id));
-            let text = '【A LED Mirror】\n' + groups.A.join('\n') + '\n\n';
-            text += '【B Smart Cabinet】\n' + groups.B.join('\n') + '\n\n';
-            text += '【C PVC Cabinet】\n' + groups.C.join('\n');
-            copyToClipboard(text, 'Batch models copied!');
-        }
-        function batchWhatsApp() {
-            if (batchSelected.size === 0) { showToast('No products selected'); return; }
-            const list = PRODUCTS.filter(p => batchSelected.has(p.id));
-            const groups = { A: [], B: [], C: [] };
-            list.forEach(p => groups[p.type].push(p.id + ' ' + p.price));
-            let msg = getLangText('whatsappBatch') + '\n\n';
-            if (groups.A.length) msg += '【A LED Mirror】\n' + groups.A.join('\n') + '\n\n';
-            if (groups.B.length) msg += '【B Smart Cabinet】\n' + groups.B.join('\n') + '\n\n';
-            if (groups.C.length) msg += '【C PVC Cabinet】\n' + groups.C.join('\n') + '\n\n';
-            msg += 'Please provide your quantity and destination.';
-            window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
-        }
-        function batchClear() {
-            batchSelected.clear();
-            document.querySelectorAll('.product-check').forEach(cb => cb.checked = false);
-            updateBatchBar();
-        }
-
-        // ============================================================
-        // 收藏
-        // ============================================================
-        function toggleFav(id) {
-            const idx = favorites.indexOf(id);
-            if (idx > -1) favorites.splice(idx, 1);
-            else favorites.push(id);
-            localStorage.setItem('favorites', JSON.stringify(favorites));
-            document.querySelectorAll('.product-card').forEach(card => {
-                const pid = card.dataset.id;
-                if (pid === id) {
-                    const btn = card.querySelector('.favorite-btn');
-                    if (btn) {
-                        const isFav = favorites.includes(id);
-                        btn.classList.toggle('active', isFav);
-                        btn.textContent = isFav ? '♥' : '♡';
-                        btn.title = isFav ? 'Remove' : 'Add';
-                    }
-                }
-            });
-            if (document.getElementById('favModal').classList.contains('show')) renderFavModal();
-        }
-        function renderFavModal() {
-            const list = document.getElementById('favList');
-            if (favorites.length === 0) { list.innerHTML = '<p>' + getLangText('noFav') + '</p>'; return; }
-            let html = '';
-            favorites.forEach(id => {
-                const p = PRODUCTS.find(p => p.id === id);
-                if (!p) return;
-                html += `<div class="fav-item"><span>${p.id} - ${p.name}</span><button class="fav-remove" onclick="removeFav('${id}')">✕</button></div>`;
-            });
-            list.innerHTML = html;
-        }
-        function removeFav(id) {
-            const idx = favorites.indexOf(id);
-            if (idx > -1) favorites.splice(idx, 1);
-            localStorage.setItem('favorites', JSON.stringify(favorites));
-            renderFavModal();
-            renderProducts();
-        }
-        function clearAllFavorites() {
-            if (favorites.length === 0) return;
-            if (confirm('Clear all favorites?')) {
-                favorites = [];
-                localStorage.setItem('favorites', JSON.stringify(favorites));
-                renderFavModal();
-                renderProducts();
-            }
-        }
-        function openFavModal() {
-            document.getElementById('favModal').classList.add('show');
-            document.body.classList.add('no-scroll');
-            renderFavModal();
-        }
-        function closeFavModal() {
-            document.getElementById('favModal').classList.remove('show');
-            document.body.classList.remove('no-scroll');
-        }
-
-        // ============================================================
-        // 产品详情
-        // ============================================================
-        function openProductModal(id) {
-            const product = PRODUCTS.find(p => p.id === id);
-            if (!product) return;
-            const modal = document.getElementById('productModal');
-            modal.dataset.pid = id;
-            document.getElementById('modalTitle').innerHTML =
-                `${product.name} <button class="copy-model-btn" onclick="copyModel()">${getLangText('copyModel')}</button>`;
-            const moqMatch = product.desc.match(/MOQ:\s*(\d+)/);
-            document.getElementById('modalMeta').innerHTML = `
-                        <span class="meta-item">💰 ${product.price}</span>
-                        <span class="meta-item">📦 MOQ: ${moqMatch ? moqMatch[1] : 'N/A'}</span>
-                        <span class="meta-item">🔧 ${product.type === 'A' ? 'LED Mirror' : product.type === 'B' ? 'Smart Cabinet' : 'PVC Cabinet'}</span>
-                        <span class="meta-item">🔖 ${getDisplayModel(product)}</span>
-                    `;
-            const imgElem = document.getElementById('modalImg');
-            if (product.img && product.img.length > 0) {
-                imgElem.src = product.img;
-                imgElem.alt = product.id;
-                imgElem.style.display = 'block';
-            } else {
-                imgElem.style.display = 'none';
-            }
-            document.getElementById('modalContent').textContent = product.desc;
-            modal.classList.add('show');
-            document.body.classList.add('no-scroll');
-        }
-        function closeProductModal() {
-            document.getElementById('productModal').classList.remove('show');
-            document.body.classList.remove('no-scroll');
-        }
-        function copyModel() {
-            const pid = document.getElementById('productModal').dataset.pid;
-            const product = PRODUCTS.find(p => p.id === pid);
-            if (!product) return;
-            copyToClipboard(product.id + ' ' + product.name + '\nPrice: ' + product.price + '\n' + product.desc, getLangText(
-            'copySuccess'));
-        }
-        function contactWhatsApp() {
-            const pid = document.getElementById('productModal').dataset.pid;
-            const product = PRODUCTS.find(p => p.id === pid);
-            if (!product) return;
-            window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(getLangText('whatsappMsg') + ' ' +
-                product.id + ' - ' + product.name + ' (' + product.price + ')'), '_blank');
-        }
-        function openImageFullscreen() {
-            const img = document.getElementById('modalImg');
-            if (!img || !img.src) return;
-            window.open(img.src, '_blank');
-        }
-
-        // ============================================================
-        // OEM
-        // ============================================================
-        function openOEMModal() {
-            document.getElementById('oemModal').classList.add('show');
-            document.body.classList.add('no-scroll');
-            applyLangToOEM();
-        }
-        function closeOEMModal() {
-            document.getElementById('oemModal').classList.remove('show');
-            document.body.classList.remove('no-scroll');
-        }
-        function contactWhatsAppOEM() {
-            window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(
-                'Hi, I would like to request an OEM/ODM custom quote.'), '_blank');
-        }
-
-        // ============================================================
-        // 询价表单
-        // ============================================================
-        function openInquiryModal() {
-            document.getElementById('inquiryModal').classList.add('show');
-            document.body.classList.add('no-scroll');
-        }
-        function closeInquiryModal() {
-            document.getElementById('inquiryModal').classList.remove('show');
-            document.body.classList.remove('no-scroll');
-        }
-        function submitInquiry(e) {
-            e.preventDefault();
-            const name = document.getElementById('inqName').value.trim();
-            const email = document.getElementById('inqEmail').value.trim();
-            if (!name || !email) { showToast('Please fill in name and email.'); return; }
-            if (Math.random() < 0.2) { showToast('Please try again (security check)'); return; }
-            const company = document.getElementById('inqCompany').value.trim();
-            const qty = document.getElementById('inqQty').value.trim();
-            const size = document.getElementById('inqSize').value.trim();
-            const msg = document.getElementById('inqMessage').value.trim();
-            let inquiryMsg = 'New Inquiry from ' + name + '\n';
-            if (company) inquiryMsg += 'Company: ' + company + '\n';
-            inquiryMsg += 'Email: ' + email + '\n';
-            if (qty) inquiryMsg += 'Quantity: ' + qty + ' pcs\n';
-            if (size) inquiryMsg += 'Requirements: ' + size + '\n';
-            if (msg) inquiryMsg += 'Message: ' + msg + '\n';
-            inquiryMsg += '\nPlease reply to my inquiry.';
-            window.open('https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(inquiryMsg), '_blank');
-            closeInquiryModal();
-            document.getElementById('inquiryForm').reset();
-        }
-
-        // ============================================================
-        // Catalog
-        // ============================================================
-        function openCatalogModal() {
-            document.getElementById('catalogModal').classList.add('show');
-            document.body.classList.add('no-scroll');
-            generateCatalogTable();
-        }
-        function closeCatalogModal() {
-            document.getElementById('catalogModal').classList.remove('show');
-            document.body.classList.remove('no-scroll');
-        }
-        function generateCatalogTable() {
-            const wrap = document.getElementById('catalogContentWrap');
-            const groups = { A: [], B: [], C: [] };
-            PRODUCTS.forEach(p => groups[p.type].push(p));
-            let html =
-                `<table class="catalog-table"><thead><tr><th>Type</th><th>Model</th><th>Name</th><th>Price</th></tr></thead><tbody>`;
-            ['A', 'B', 'C'].forEach(type => {
-                groups[type].forEach(p => {
-                    html += `<tr><td><span class="type-badge">${type}</span></td><td><strong>${getDisplayModel(p)}</strong></td><td>${p.name}</td><td>${p.price}</td></tr>`;
-                });
-            });
-            html += `</tbody></table>`;
-            wrap.innerHTML = html;
-        }
-        function copyCatalog() {
-            let text = getLangText('catalogTitle') + '\n' + '='.repeat(40) + '\n';
-            const groups = { A: [], B: [], C: [] };
-            PRODUCTS.forEach(p => groups[p.type].push(p));
-            const typeNames = { A: 'LED Mirror', B: 'Smart Cabinet', C: 'PVC Cabinet' };
-            ['A', 'B', 'C'].forEach(type => {
-                text += '\n--- ' + typeNames[type] + ' ---\n';
-                groups[type].forEach(p => {
-                    text += getDisplayModel(p) + ' | ' + p.name + ' | ' + p.price + '\n';
-                });
-            });
-            copyToClipboard(text, 'Catalog copied!');
-        }
-
-        // ============================================================
-        // FAQ
-        // ============================================================
-        function toggleFaq(el) {
-            const ans = el.nextElementSibling;
-            const arrow = el.querySelector('.arrow');
-            if (ans.classList.contains('open')) {
-                ans.classList.remove('open');
-                arrow.textContent = '▼';
-            } else {
-                ans.classList.add('open');
-                arrow.textContent = '▲';
-            }
-        }
-
-        // ============================================================
-        // 语言 & 主题
-        // ============================================================
-        function applyLangToUI() {
-            document.querySelectorAll('[data-lang-key]').forEach(el => {
-                const key = el.dataset.langKey;
-                if (key) {
-                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                        if (el.placeholder) el.placeholder = getLangText(key);
-                    } else {
-                        el.textContent = getLangText(key);
-                    }
-                }
-            });
-            document.getElementById('searchInput').placeholder = getLangText('search');
-            const map = { 'all': 'all', 'A': 'led', 'B': 'smart', 'C': 'pvc' };
-            filterTabs.forEach(tab => {
-                const k = map[tab.dataset.filter];
-                if (k) tab.textContent = getLangText(k);
-            });
-            updateBreadcrumb();
-            applyLangToOEM();
-            document.querySelectorAll('.faq-item').forEach((item, idx) => {
-                const q = item.querySelector('.faq-q span');
-                const a = item.querySelector('.faq-a');
-                if (q && a) {
-                    q.textContent = getLangText('faq' + (idx + 1) + 'q');
-                    a.textContent = getLangText('faq' + (idx + 1) + 'a');
-                }
-            });
-            if (document.getElementById('catalogModal').classList.contains('show')) generateCatalogTable();
-            renderProducts();
-        }
-        function applyLangToOEM() {
-            const modal = document.getElementById('oemModal');
-            if (!modal) return;
-            const title = modal.querySelector('.modal-title');
-            if (title) title.textContent = getLangText('oemTitle');
-            const items = modal.querySelectorAll('.oem-item');
-            const keys = ['oemSize', 'oemSizeDesc', 'oemLogo', 'oemLogoDesc', 'oemLight', 'oemLightDesc', 'oemFunc',
-                'oemFuncDesc', 'oemPack', 'oemPackDesc'
-            ];
-            items.forEach((item, idx) => {
-                const h4 = item.querySelector('h4');
-                const p = item.querySelector('p');
-                if (h4) h4.textContent = getLangText(keys[idx * 2]);
-                if (p) p.textContent = getLangText(keys[idx * 2 + 1]);
-            });
-            const info = modal.querySelector('.oem-info');
-            if (info) {
-                const ps = info.querySelectorAll('p');
-                if (ps.length >= 4) {
-                    ps[0].textContent = getLangText('oemInfo1');
-                    ps[1].textContent = getLangText('oemInfo2');
-                    ps[2].textContent = getLangText('oemInfo3');
-                    ps[3].textContent = getLangText('oemInfo4');
-                }
-            }
-            const btn = modal.querySelector('.whatsapp-btn');
-            if (btn) btn.textContent = getLangText('getQuote');
-        }
-        function switchLang(lang) {
-            if (lang === currentLang) return;
-            currentLang = lang;
-            localStorage.setItem('yl_lang', lang);
-            document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-            applyLangToUI();
-        }
-        function toggleDarkMode() {
-            darkMode = !darkMode;
-            localStorage.setItem('yl_dark', String(darkMode));
-            document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : '');
-            document.querySelector('#themeToggle').textContent = darkMode ? '☀️' : '🌓';
-        }
-
-        // ============================================================
-        // 筛选
-        // ============================================================
-        function applyAdvancedFilter() {
-            priceMin = document.getElementById('priceMin').value;
-            priceMax = document.getElementById('priceMax').value;
-            filterMoq = document.getElementById('filterMoq').value;
-            sortBy = document.getElementById('sortSelect').value;
-            currentPage = 1;
-            renderProducts();
-        }
-        function resetAdvancedFilter() {
-            document.getElementById('priceMin').value = '';
-            document.getElementById('priceMax').value = '';
-            document.getElementById('filterMoq').value = '';
-            document.getElementById('sortSelect').value = 'default';
-            priceMin = '';
-            priceMax = '';
-            filterMoq = '';
-            sortBy = 'default';
-            currentPage = 1;
-            renderProducts();
-        }
-
-        // ============================================================
-        // 滚动 & 搜索
-        // ============================================================
-        const handleScroll = throttle(function() {
-            const header = document.getElementById('siteHeader');
-            if (header) {
-                if (window.scrollY > 30) header.classList.add('scrolled');
-                else header.classList.remove('scrolled');
-            }
-            const bt = document.getElementById('backTop');
-            if (bt) {
-                if (window.scrollY > 300) bt.classList.add('show');
-                else bt.classList.remove('show');
-            }
-        }, 100);
-        const handleSearch = debounce(function() {
-            searchKeyword = this.value;
-            currentPage = 1;
-            renderProducts();
-        }, 300);
-
-        // ============================================================
-        // ESC & 遮罩关闭
-        // ============================================================
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.modal-mask.show').forEach(modal => {
-                    if (modal.id === 'productModal') closeProductModal();
-                    else if (modal.id === 'oemModal') closeOEMModal();
-                    else if (modal.id === 'inquiryModal') closeInquiryModal();
-                    else if (modal.id === 'favModal') closeFavModal();
-                    else if (modal.id === 'catalogModal') closeCatalogModal();
-                    else {
-                        modal.classList.remove('show');
-                        document.body.classList.remove('no-scroll');
-                    }
-                });
-            }
-        });
-        document.querySelectorAll('.modal-mask').forEach(mask => {
-            mask.addEventListener('click', function(e) {
-                if (e.target === this) {
-                    const id = this.id;
-                    if (id === 'productModal') closeProductModal();
-                    else if (id === 'oemModal') closeOEMModal();
-                    else if (id === 'inquiryModal') closeInquiryModal();
-                    else if (id === 'favModal') closeFavModal();
-                    else if (id === 'catalogModal') closeCatalogModal();
-                    else {
-                        this.classList.remove('show');
-                        document.body.classList.remove('no-scroll');
-                    }
-                }
-            });
-        });
-
-        // ============================================================
-        // 复制 & Sitemap
-        // ============================================================
-        function copyText(text) { copyToClipboard(text, 'Copied: ' + text); }
-        function copySitemap() {
-            copyToClipboard('https://ledmirror-factory-esra.pages.dev/\n#products\n#oem\n#faq', 'Sitemap copied!');
-        }
-
-        // ============================================================
-        // 初始化
-        // ============================================================
-        document.addEventListener('DOMContentLoaded', function() {
-            if (darkMode) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                document.querySelector('#themeToggle').textContent = '☀️';
-            } else {
-                document.querySelector('#themeToggle').textContent = '🌓';
-            }
-            const langBtn = document.querySelector('.lang-switch button[data-lang="' + currentLang + '"]');
-            if (langBtn) {
-                document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
-                langBtn.classList.add('active');
-            }
-            applyLangToUI();
-            searchInput.addEventListener('input', handleSearch);
-            filterTabs.forEach(tab => {
-                tab.addEventListener('click', function() {
-                    filterTabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    currentFilter = this.dataset.filter;
-                    currentPage = 1;
-                    renderProducts();
-                });
-            });
-            pagePrev.addEventListener('click', () => { if (currentPage > 1) goPage(currentPage - 1); });
-            pageNext.addEventListener('click', () => { goPage(currentPage + 1); });
-            window.addEventListener('scroll', handleScroll);
-            document.getElementById('themeToggle').addEventListener('click', toggleDarkMode);
-            document.querySelectorAll('.lang-switch button').forEach(btn => {
-                btn.addEventListener('click', function() { switchLang(this.dataset.lang); });
-            });
-            renderProducts();
-            // 暴露全局函数
-            window.openFavModal = openFavModal;
-            window.closeFavModal = closeFavModal;
-            window.clearAllFavorites = clearAllFavorites;
-            window.toggleFav = toggleFav;
-            window.openProductModal = openProductModal;
-            window.closeProductModal = closeProductModal;
-            window.copyModel = copyModel;
-            window.contactWhatsApp = contactWhatsApp;
-            window.openOEMModal = openOEMModal;
-            window.closeOEMModal = closeOEMModal;
-            window.contactWhatsAppOEM = contactWhatsAppOEM;
-            window.openInquiryModal = openInquiryModal;
-            window.closeInquiryModal = closeInquiryModal;
-            window.submitInquiry = submitInquiry;
-            window.openCatalogModal = openCatalogModal;
-            window.closeCatalogModal = closeCatalogModal;
-            window.copyCatalog = copyCatalog;
-            window.toggleFaq = toggleFaq;
-            window.applyAdvancedFilter = applyAdvancedFilter;
-            window.resetAdvancedFilter = resetAdvancedFilter;
-            window.toggleBatch = toggleBatch;
-            window.batchCopy = batchCopy;
-            window.batchWhatsApp = batchWhatsApp;
-            window.batchClear = batchClear;
-            window.copyText = copyText;
-            window.copySitemap = copySitemap;
-            window.scrollToTop = scrollToTop;
-            window.openDetail = openProductModal;
-            window.closeModal = closeProductModal;
-            window.copyInfo = copyModel;
-            window.openFav = openFavModal;
-            window.closeFav = closeFavModal;
-            window.openImageFullscreen = openImageFullscreen;
-        });
-    </script>
-</body>
-</html>
-```
+                    const m = p.desc.match(/MOQ:\s
